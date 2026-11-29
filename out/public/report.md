@@ -58,7 +58,7 @@
 | 全程单模型（`singleModelOnly`） | 25 | 8,251,017 | 16.19% | **77.04%** |
 | **Orchestrator 合计（汇总视图，`orchestratorAll`）** | **12** | **40,386,258** | **79.24%** | **87.54%** |
 
-- **口徑说明**：`orchestratorPlanExec` 与 `orchestratorRouted` 合计占总未命中输入 **79.24%**（重度长工程主要经由双模型接力完成）；其中接力组内部命中率达 **88.45%**（明显高于单路由 `orchestratorRouted` 的 46.42%），说明主要增量成本集中在交接切档步与长停顿 TTL 衰减。
+- **口径说明**：`orchestratorPlanExec` 与 `orchestratorRouted` 合计占总未命中输入 **79.24%**（重度长工程主要经由双模型接力完成）；其中接力组内部命中率达 **88.45%**（明显高于单路由 `orchestratorRouted` 的 46.42%），说明主要增量成本集中在交接切档步与长停顿 TTL 衰减。
 
 - **同模型 <1 分钟偶发掉缓存核查**：命中率突降至 `<50%` 共 **24** 步（其中 0% 缓存 7 步），紧邻前驱事件分布：`SYSTEM_MESSAGE`=14、`GENERIC`=8、`USER_INPUT`=2。
 

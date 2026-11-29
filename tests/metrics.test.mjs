@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import test from 'node:test';
 import { buildReport } from '../src/aggregate.mjs';
 import { renderHtml } from '../src/render/html.mjs';
@@ -205,4 +207,41 @@ test('Session profiles: 4 mutually exclusive buckets sum to 100% and orchestrato
   assert.equal(sp.orchestratorAll.uncachedInput, sp.orchestratorPlanExec.uncachedInput + sp.orchestratorRouted.uncachedInput);
   assert.equal(sp.orchestratorAll.uncachedSharePct, 70);
   assert.equal(sp.orchestratorAll.cacheHitPct, 87.04);
+});
+
+test('Real out/public/report.json invariants: 4 exclusive sessionProfiles = 100% & orchestratorAll consistent', () => {
+  const reportJsonPath = join(process.cwd(), 'out', 'public', 'report.json');
+  const reportMdPath = join(process.cwd(), 'out', 'public', 'report.md');
+  if (!existsSync(reportJsonPath)) return;
+
+  const r = JSON.parse(readFileSync(reportJsonPath, 'utf8'));
+  const exclusiveKeys = ['orchestratorPlanExec', 'orchestratorRouted', 'manualSwitchOnly', 'singleModelOnly'];
+
+  for (const view of ['mainOnly', 'all']) {
+    const agy = r.platforms.antigravity[view];
+    const sp = agy.cacheAttribution.sessionProfiles;
+    const sumSess = exclusiveKeys.reduce((acc, k) => acc + sp[k].sessions, 0);
+    const sumUnc = exclusiveKeys.reduce((acc, k) => acc + sp[k].uncachedInput, 0);
+    const sumPct = exclusiveKeys.reduce((acc, k) => acc + sp[k].uncachedSharePct, 0);
+
+    assert.equal(sumSess, agy.overview.sessions, `${view}: exclusive sessions must equal total AGY sessions`);
+    assert.equal(sumUnc, agy.tokens.uncachedInput, `${view}: exclusive uncachedInput must equal total AGY uncached`);
+    assert.ok(Math.abs(sumPct - 100) <= 0.05, `${view}: exclusive share sum ~100, got ${sumPct}`);
+
+    assert.equal(sp.orchestratorAll.sessions, sp.orchestratorPlanExec.sessions + sp.orchestratorRouted.sessions);
+    assert.equal(sp.orchestratorAll.uncachedInput, sp.orchestratorPlanExec.uncachedInput + sp.orchestratorRouted.uncachedInput);
+    assert.equal(sp.orchestratorAll.cacheRead, sp.orchestratorPlanExec.cacheRead + sp.orchestratorRouted.cacheRead);
+
+    const bucketSteps = agy.cacheAttribution.buckets.reduce((acc, b) => acc + b.steps, 0);
+    const bucketPct = agy.cacheAttribution.buckets.reduce((acc, b) => acc + b.uncachedSharePct, 0);
+    assert.equal(bucketSteps, agy.overview.assistantSteps, `${view}: bucket steps must equal assistantSteps`);
+    assert.ok(Math.abs(bucketPct - 100) <= 0.05, `${view}: bucket share sum ~100, got ${bucketPct}`);
+  }
+
+  if (existsSync(reportMdPath)) {
+    const md = readFileSync(reportMdPath, 'utf8');
+    assert.ok(md.includes('口径说明'), 'report.md must contain simplified Chinese 口径说明');
+    assert.ok(!md.includes('口徑'), 'report.md must not contain traditional Chinese typo 口徑');
+    assert.ok(!/\b(withOrchestrator|multiModelNoOrch)\b/.test(md), 'report.md must not contain legacy keys');
+  }
 });

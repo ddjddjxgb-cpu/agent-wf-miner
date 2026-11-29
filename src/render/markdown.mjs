@@ -66,7 +66,7 @@ function renderCacheAttributionSection(ca) {
   L.push(`| **Orchestrator 合计（汇总视图，\`orchestratorAll\`）** | **${p.orchestratorAll.sessions}** | **${fmtInt(p.orchestratorAll.uncachedInput)}** | **${fmtPct(p.orchestratorAll.uncachedSharePct)}** | **${fmtPct(p.orchestratorAll.cacheHitPct)}** |`);
   L.push('');
   L.push(
-    `- **口徑说明**：\`orchestratorPlanExec\` 与 \`orchestratorRouted\` 合计占总未命中输入 **${fmtPct(p.orchestratorAll.uncachedSharePct)}**（重度长工程主要经由双模型接力完成）；其中接力组内部命中率达 **${fmtPct(p.orchestratorPlanExec.cacheHitPct)}**（明显高于单路由 \`orchestratorRouted\` 的 ${fmtPct(p.orchestratorRouted.cacheHitPct)}），说明主要增量成本集中在交接切档步与长停顿 TTL 衰减。`,
+    `- **口径说明**：\`orchestratorPlanExec\` 与 \`orchestratorRouted\` 合计占总未命中输入 **${fmtPct(p.orchestratorAll.uncachedSharePct)}**（重度长工程主要经由双模型接力完成）；其中接力组内部命中率达 **${fmtPct(p.orchestratorPlanExec.cacheHitPct)}**（明显高于单路由 \`orchestratorRouted\` 的 ${fmtPct(p.orchestratorRouted.cacheHitPct)}），说明主要增量成本集中在交接切档步与长停顿 TTL 衰减。`,
   );
   L.push('');
 

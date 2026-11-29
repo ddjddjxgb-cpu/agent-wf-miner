@@ -31,6 +31,7 @@ node src/cli.mjs --local           # 生成本地复盘报告 → out/local/（�
 | 规则 | 由什么拦住 |
 |---|---|
 | 双适配器与统计口径可复算 | `node --test tests/adapters.test.mjs tests/metrics.test.mjs` |
+| Antigravity Orchestrator 四互斥分桶（含双模型接力）与汇总口径一致 | `node --test tests/adapters.test.mjs tests/metrics.test.mjs` |
 | `--public` 脱敏门禁（注入必拦 + 实产物 0 命中） | `node --test tests/sanitize.test.mjs` + `src/sanitize.mjs` |
 | 离线 HTML 看板渲染无报错且可交互 | `browser` subagent 打开 `dashboard.html` 实测并附截图 |
 | 本地未脱敏产物与工程约定不违规 | `.gitignore` 屏蔽 `out/local/`；本文件保持 ≤100 行 |
