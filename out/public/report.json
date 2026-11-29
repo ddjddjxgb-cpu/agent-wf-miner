@@ -1,173 +1,173 @@
 {
   "schemaVersion": "1.1.0",
-  "generatedAt": "2026-11-29T05:52:12.958Z",
+  "generatedAt": "2026-11-29T15:12:26.058Z",
   "mode": "public",
   "platforms": {
     "antigravity": {
       "all": {
         "platform": "antigravity",
         "overview": {
-          "sessions": 48,
+          "sessions": 58,
           "roles": {
-            "main": 31,
-            "subagent": 17,
+            "main": 40,
+            "subagent": 18,
             "seeded": 0
           },
           "logVersions": {
-            "transcript.jsonl": 48
+            "transcript.jsonl": 58
           },
-          "events": 4590,
-          "turns": 251,
-          "assistantSteps": 1485,
-          "compactions": 6,
-          "toolCalls": 2487,
-          "callsPerTurn": 9.91,
-          "protocolErrors": 11,
-          "protocolErrorRatePct": 0.44,
-          "actionableErrors": 10,
-          "actionableErrorRatePct": 0.4,
+          "events": 5559,
+          "turns": 289,
+          "assistantSteps": 1783,
+          "compactions": 7,
+          "toolCalls": 3047,
+          "callsPerTurn": 10.54,
+          "protocolErrors": 19,
+          "protocolErrorRatePct": 0.62,
+          "actionableErrors": 18,
+          "actionableErrorRatePct": 0.59,
           "selfRefExcluded": 0,
           "hookInvokedCount": 0
         },
         "tokens": {
-          "uncachedInput": 43109138,
-          "cacheRead": 257243206,
+          "uncachedInput": 52048663,
+          "cacheRead": 326539018,
           "cacheWrite": 0,
-          "output": 2692515,
-          "total": 303044859,
+          "output": 3131262,
+          "total": 381718943,
           "pctOfTotal": {
-            "uncachedInput": 14.23,
-            "cacheRead": 84.89,
+            "uncachedInput": 13.64,
+            "cacheRead": 85.54,
             "cacheWrite": 0,
-            "output": 0.89
+            "output": 0.82
           },
-          "cacheHitRateOfInputPct": 85.65,
+          "cacheHitRateOfInputPct": 86.25,
           "checkpointTokens": {
-            "input": 576575,
-            "cacheRead": 2559418,
-            "output": 37956,
-            "total": 3173949
+            "input": 583013,
+            "cacheRead": 3092625,
+            "output": 44336,
+            "total": 3719974
           },
           "projcacheHitSessions": null
         },
         "cacheAttribution": {
-          "plannerStepsTotal": 1485,
-          "plannerUncachedTotal": 42532563,
+          "plannerStepsTotal": 1783,
+          "plannerUncachedTotal": 51465650,
           "buckets": [
             {
               "bucket": "after_model_switch",
-              "steps": 95,
-              "stepPct": 6.4,
-              "uncachedInput": 15276716,
-              "uncachedSharePct": 35.92,
-              "cacheRead": 8777455,
-              "cacheHitPct": 36.49,
-              "zeroCacheSteps": 53
+              "steps": 111,
+              "stepPct": 6.23,
+              "uncachedInput": 16998038,
+              "uncachedSharePct": 33.03,
+              "cacheRead": 12215006,
+              "cacheHitPct": 41.81,
+              "zeroCacheSteps": 57
             },
             {
               "bucket": "same_model_gap_gt_5m",
-              "steps": 55,
-              "stepPct": 3.7,
-              "uncachedInput": 5904108,
-              "uncachedSharePct": 13.88,
-              "cacheRead": 3994398,
-              "cacheHitPct": 40.35,
-              "zeroCacheSteps": 31
+              "steps": 67,
+              "stepPct": 3.76,
+              "uncachedInput": 7591179,
+              "uncachedSharePct": 14.75,
+              "cacheRead": 5547832,
+              "cacheHitPct": 42.22,
+              "zeroCacheSteps": 36
             },
             {
               "bucket": "same_model_gap_1_5m",
-              "steps": 150,
-              "stepPct": 10.1,
-              "uncachedInput": 6497611,
-              "uncachedSharePct": 15.28,
-              "cacheRead": 27007431,
-              "cacheHitPct": 80.61,
-              "zeroCacheSteps": 12
+              "steps": 204,
+              "stepPct": 11.44,
+              "uncachedInput": 8568245,
+              "uncachedSharePct": 16.65,
+              "cacheRead": 41760424,
+              "cacheHitPct": 82.98,
+              "zeroCacheSteps": 14
             },
             {
               "bucket": "same_model_fast_lt_1m",
-              "steps": 1133,
-              "stepPct": 76.3,
-              "uncachedInput": 10215992,
-              "uncachedSharePct": 24.02,
-              "cacheRead": 214904504,
-              "cacheHitPct": 95.46,
-              "zeroCacheSteps": 7
+              "steps": 1338,
+              "stepPct": 75.04,
+              "uncachedInput": 11274234,
+              "uncachedSharePct": 21.91,
+              "cacheRead": 263923131,
+              "cacheHitPct": 95.9,
+              "zeroCacheSteps": 8
             },
             {
               "bucket": "first_step",
-              "steps": 47,
-              "stepPct": 3.16,
-              "uncachedInput": 4503656,
-              "uncachedSharePct": 10.59,
+              "steps": 57,
+              "stepPct": 3.2,
+              "uncachedInput": 6878560,
+              "uncachedSharePct": 13.37,
               "cacheRead": 0,
               "cacheHitPct": 0,
-              "zeroCacheSteps": 47
+              "zeroCacheSteps": 57
             },
             {
               "bucket": "after_checkpoint",
-              "steps": 5,
+              "steps": 6,
               "stepPct": 0.34,
-              "uncachedInput": 134480,
-              "uncachedSharePct": 0.32,
+              "uncachedInput": 155394,
+              "uncachedSharePct": 0.3,
               "cacheRead": 0,
               "cacheHitPct": 0,
-              "zeroCacheSteps": 5
+              "zeroCacheSteps": 6
             }
           ],
           "modelSwitchBreakdown": {
             "byReason": [
               {
                 "reason": "plan_to_exec_handoff",
-                "steps": 47,
-                "uncachedInput": 7538353,
-                "uncachedShareOfAllPct": 17.72,
-                "cacheRead": 3239313,
-                "cacheHitPct": 30.06
+                "steps": 56,
+                "uncachedInput": 8745820,
+                "uncachedShareOfAllPct": 16.99,
+                "cacheRead": 4756189,
+                "cacheHitPct": 35.23
               },
               {
                 "reason": "new_user_turn_auto_plan",
-                "steps": 33,
-                "uncachedInput": 4854099,
-                "uncachedShareOfAllPct": 11.41,
-                "cacheRead": 4661654,
-                "cacheHitPct": 48.99
+                "steps": 36,
+                "uncachedInput": 5119004,
+                "uncachedShareOfAllPct": 9.95,
+                "cacheRead": 5437632,
+                "cacheHitPct": 51.51
               },
               {
                 "reason": "user_model_selection",
                 "steps": 9,
                 "uncachedInput": 2256703,
-                "uncachedShareOfAllPct": 5.31,
+                "uncachedShareOfAllPct": 4.38,
                 "cacheRead": 9813,
                 "cacheHitPct": 0.43
               },
               {
                 "reason": "exec_to_plan_review",
-                "steps": 6,
-                "uncachedInput": 627561,
-                "uncachedShareOfAllPct": 1.48,
-                "cacheRead": 866675,
-                "cacheHitPct": 58
+                "steps": 10,
+                "uncachedInput": 876511,
+                "uncachedShareOfAllPct": 1.7,
+                "cacheRead": 2011372,
+                "cacheHitPct": 69.65
               }
             ],
             "planExecAuto": {
-              "steps": 86,
-              "uncachedInput": 13020013,
-              "uncachedShareOfAllPct": 30.61,
-              "cacheRead": 8767642,
-              "cacheHitPct": 40.24
+              "steps": 102,
+              "uncachedInput": 14741335,
+              "uncachedShareOfAllPct": 28.64,
+              "cacheRead": 12205193,
+              "cacheHitPct": 45.29
             },
             "manualSelection": {
               "steps": 9,
               "uncachedInput": 2256703,
-              "uncachedShareOfAllPct": 5.31,
+              "uncachedShareOfAllPct": 4.38,
               "cacheRead": 9813,
               "cacheHitPct": 0.43
             }
           },
           "fastStepDropsLt50": {
-            "total": 23,
-            "zeroCache": 7,
+            "total": 25,
+            "zeroCache": 8,
             "byPredecessor": [
               {
                 "type": "SYSTEM_MESSAGE",
@@ -175,7 +175,7 @@
               },
               {
                 "type": "GENERIC",
-                "count": 7
+                "count": 9
               },
               {
                 "type": "USER_INPUT",
@@ -184,103 +184,117 @@
             ]
           },
           "sessionProfiles": {
-            "withOrchestrator": {
+            "orchestratorPlanExec": {
+              "sessions": 10,
+              "uncachedInput": 36630490,
+              "cacheRead": 280401986,
+              "cacheHitPct": 88.45,
+              "uncachedSharePct": 70.38
+            },
+            "orchestratorRouted": {
               "sessions": 2,
               "uncachedInput": 3755768,
               "cacheRead": 3254443,
               "cacheHitPct": 46.42,
-              "uncachedSharePct": 8.71
+              "uncachedSharePct": 7.22
             },
-            "multiModelNoOrch": {
-              "sessions": 11,
-              "uncachedInput": 33704625,
-              "cacheRead": 230410500,
-              "cacheHitPct": 87.24,
-              "uncachedSharePct": 78.18
+            "manualSwitchOnly": {
+              "sessions": 3,
+              "uncachedInput": 2331331,
+              "cacheRead": 8722773,
+              "cacheHitPct": 78.91,
+              "uncachedSharePct": 4.48
             },
             "singleModelOnly": {
-              "sessions": 35,
-              "uncachedInput": 5648745,
-              "cacheRead": 23578263,
-              "cacheHitPct": 80.67,
-              "uncachedSharePct": 13.1
+              "sessions": 43,
+              "uncachedInput": 9331074,
+              "cacheRead": 34159816,
+              "cacheHitPct": 78.54,
+              "uncachedSharePct": 17.93
+            },
+            "orchestratorAll": {
+              "sessions": 12,
+              "uncachedInput": 40386258,
+              "cacheRead": 283656429,
+              "cacheHitPct": 87.54,
+              "uncachedSharePct": 77.59
             }
           }
         },
         "thinking": {
           "platformSpecific": true,
-          "stepsWithThinking": 1175,
-          "totalAssistantSteps": 1485,
-          "coveragePct": 79.12,
-          "totalChars": 1205431,
-          "avgCharsWhenPresent": 1026
+          "stepsWithThinking": 1359,
+          "totalAssistantSteps": 1783,
+          "coveragePct": 76.22,
+          "totalChars": 1336593,
+          "avgCharsWhenPresent": 984
         },
         "models": {
           "stepsByModel": [
             {
               "model": "gemini-tierA-xhigh",
-              "steps": 674,
-              "pct": 45.39
-            },
-            {
-              "model": "gemini-tierA-tiered-high",
-              "steps": 199,
-              "pct": 13.4
+              "steps": 880,
+              "pct": 49.36
             },
             {
               "model": "gemini-tierB-xhigh",
-              "steps": 195,
-              "pct": 13.13
+              "steps": 276,
+              "pct": 15.48
+            },
+            {
+              "model": "gemini-tierA-tiered-high",
+              "steps": 210,
+              "pct": 11.78
             },
             {
               "model": "gemini-tierA-high",
               "steps": 124,
-              "pct": 8.35
+              "pct": 6.95
             },
             {
               "model": "gemini-tierB-high",
               "steps": 109,
-              "pct": 7.34
+              "pct": 6.11
             },
             {
               "model": "gemini-tierC-high",
               "steps": 106,
-              "pct": 7.14
+              "pct": 5.95
             },
             {
               "model": "gemini-fast-high",
               "steps": 54,
-              "pct": 3.64
+              "pct": 3.03
             },
             {
               "model": "gemini-orchestrator",
               "steps": 20,
-              "pct": 1.35
+              "pct": 1.12
             },
             {
               "model": "claude-frontier-high",
               "steps": 4,
-              "pct": 0.27
+              "pct": 0.22
             }
           ],
           "sessionsByPrimaryModel": [
             {
-              "model": "gemini-tierA-tiered-high",
-              "sessions": 17
+              "model": "gemini-tierA-xhigh",
+              "sessions": 18
             },
             {
-              "model": "gemini-tierA-xhigh",
-              "sessions": 13
+              "model": "gemini-tierA-tiered-high",
+              "sessions": 18
+            },
+            {
+              "model": "gemini-tierB-xhigh",
+              "sessions": 8
             },
             {
               "model": "gemini-tierB-high",
               "sessions": 6
             },
             {
-              "model": "gemini-tierB-xhigh",
-              "sessions": 3
-            },
-            {
               "model": "gemini-fast-high",
               "sessions": 2
             },
@@ -293,66 +307,73 @@
               "sessions": 2
             },
             {
-              "model": "gemini-tierA-high",
-              "sessions": 2
+              "model": "unknown",
+              "sessions": 1
             },
             {
-              "model": "unknown",
+              "model": "gemini-tierA-high",
               "sessions": 1
             }
           ],
-          "sessionsWithModelSwitch": 11,
-          "sessionsWithModelInfo": 47,
-          "multiModelSwitchRatePct": 23.4
+          "sessionsWithModelSwitch": 13,
+          "sessionsWithModelInfo": 57,
+          "multiModelSwitchRatePct": 22.81
         },
         "tools": {
           "byCategory": [
             {
               "category": "read",
-              "calls": 729,
-              "sharePct": 29.31,
-              "errors": 4,
-              "errorRatePct": 0.55
+              "calls": 843,
+              "sharePct": 27.67,
+              "errors": 5,
+              "errorRatePct": 0.59
             },
             {
               "category": "write",
-              "calls": 617,
-              "sharePct": 24.81,
-              "errors": 4,
-              "errorRatePct": 0.65
+              "calls": 735,
+              "sharePct": 24.12,
+              "errors": 8,
+              "errorRatePct": 1.09
             },
             {
               "category": "shell",
-              "calls": 523,
-              "sharePct": 21.03,
-              "errors": 0,
-              "errorRatePct": 0
-            },
-            {
-              "category": "plan",
-              "calls": 203,
-              "sharePct": 8.16,
+              "calls": 648,
+              "sharePct": 21.27,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "category": "meta",
-              "calls": 190,
-              "sharePct": 7.64,
-              "errors": 3,
-              "errorRatePct": 1.58
+              "calls": 283,
+              "sharePct": 9.29,
+              "errors": 6,
+              "errorRatePct": 2.12
+            },
+            {
+              "category": "plan",
+              "calls": 238,
+              "sharePct": 7.81,
+              "errors": 0,
+              "errorRatePct": 0
             },
             {
               "category": "web",
-              "calls": 179,
-              "sharePct": 7.2,
+              "calls": 228,
+              "sharePct": 7.48,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "category": "subagent",
-              "calls": 46,
-              "sharePct": 1.85,
+              "calls": 50,
+              "sharePct": 1.64,
+              "errors": 0,
+              "errorRatePct": 0
+            },
+            {
+              "category": "other",
+              "calls": 22,
+              "sharePct": 0.72,
               "errors": 0,
               "errorRatePct": 0
             }
@@ -361,133 +382,133 @@
             {
               "tool": "read_file",
               "category": "read",
-              "calls": 729,
-              "errors": 4,
-              "errorRatePct": 0.55
+              "calls": 843,
+              "errors": 5,
+              "errorRatePct": 0.59
             },
             {
               "tool": "run_command",
               "category": "shell",
-              "calls": 523,
+              "calls": 648,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "edit_file",
               "category": "write",
-              "calls": 512,
-              "errors": 3,
-              "errorRatePct": 0.59
+              "calls": 586,
+              "errors": 6,
+              "errorRatePct": 1.02
             },
             {
               "tool": "update_focus",
               "category": "meta",
-              "calls": 153,
-              "errors": 0,
-              "errorRatePct": 0
-            },
-            {
-              "tool": "webview_browser",
-              "category": "web",
-              "calls": 137,
-              "errors": 0,
-              "errorRatePct": 0
-            },
-            {
-              "tool": "update_steps",
-              "category": "plan",
-              "calls": 126,
+              "calls": 194,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "write_file",
               "category": "write",
-              "calls": 105,
-              "errors": 1,
-              "errorRatePct": 0.95
+              "calls": 149,
+              "errors": 2,
+              "errorRatePct": 1.34
             },
             {
-              "tool": "exit_plan_mode",
+              "tool": "update_steps",
               "category": "plan",
-              "calls": 47,
+              "calls": 146,
+              "errors": 0,
+              "errorRatePct": 0
+            },
+            {
+              "tool": "webview_browser",
+              "category": "web",
+              "calls": 142,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "search_web",
               "category": "web",
-              "calls": 42,
+              "calls": 86,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "manage_task",
               "category": "meta",
-              "calls": 32,
-              "errors": 2,
-              "errorRatePct": 6.25
+              "calls": 84,
+              "errors": 5,
+              "errorRatePct": 5.95
+            },
+            {
+              "tool": "exit_plan_mode",
+              "category": "plan",
+              "calls": 56,
+              "errors": 0,
+              "errorRatePct": 0
             },
             {
               "tool": "send_message",
               "category": "subagent",
-              "calls": 29,
+              "calls": 32,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "ask_question",
               "category": "plan",
-              "calls": 24,
+              "calls": 26,
+              "errors": 0,
+              "errorRatePct": 0
+            },
+            {
+              "tool": "schedule",
+              "category": "other",
+              "calls": 22,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "invoke_subagent",
               "category": "subagent",
-              "calls": 17,
+              "calls": 18,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "enter_plan_mode",
               "category": "plan",
-              "calls": 6,
+              "calls": 10,
               "errors": 0,
               "errorRatePct": 0
-            },
-            {
-              "tool": "generate_image",
-              "category": "meta",
-              "calls": 3,
-              "errors": 1,
-              "errorRatePct": 33.33
             }
           ],
           "readVsWrite": {
-            "readCalls": 729,
-            "readErrors": 4,
-            "readErrorRatePct": 0.55,
-            "writeCalls": 617,
-            "writeErrors": 4,
-            "writeErrorRatePct": 0.65,
-            "writeToReadRatio": 1.18
+            "readCalls": 843,
+            "readErrors": 5,
+            "readErrorRatePct": 0.59,
+            "writeCalls": 735,
+            "writeErrors": 8,
+            "writeErrorRatePct": 1.09,
+            "writeToReadRatio": 1.84
           },
           "failureAttribution": [
             {
               "category": "protocol_friction",
-              "count": 9,
-              "pct": 81.82
+              "count": 17,
+              "pct": 89.47
             },
             {
               "category": "guardrail_block",
               "count": 1,
-              "pct": 9.09
+              "pct": 5.26
             },
             {
               "category": "service_error",
               "count": 1,
-              "pct": 9.09
+              "pct": 5.26
             },
             {
               "category": "user_cancel",
@@ -503,14 +524,18 @@
           "failureSubtypes": [
             {
               "subtype": "EDIT_TARGET_NOT_FOUND",
-              "count": 3
+              "count": 6
+            },
+            {
+              "subtype": "TASK_NOT_RUNNING",
+              "count": 5
             },
             {
               "subtype": "READ_BINARY",
               "count": 3
             },
             {
-              "subtype": "TASK_NOT_RUNNING",
+              "subtype": "FILE_NOT_FOUND",
               "count": 2
             },
             {
@@ -518,25 +543,25 @@
               "count": 1
             },
             {
-              "subtype": "FILE_NOT_FOUND",
+              "subtype": "SERVICE_OR_API_ERROR",
               "count": 1
             },
             {
-              "subtype": "SERVICE_OR_API_ERROR",
+              "subtype": "FILE_ALREADY_EXISTS",
               "count": 1
             }
           ],
           "shell": {
-            "calls": 523,
+            "calls": 648,
             "protocolErrors": 0,
-            "nonZeroExitCount": 63,
-            "nonZeroExitRatePct": 12.05,
-            "backgroundedCount": 71
+            "nonZeroExitCount": 73,
+            "nonZeroExitRatePct": 11.27,
+            "backgroundedCount": 91
           },
           "systemErrors": [
             {
               "type": "stream_eof",
-              "count": 47
+              "count": 53
             },
             {
               "type": "tcp_disconnect",
@@ -549,14 +574,14 @@
           ]
         },
         "stability": {
-          "serverRestartCount": 48,
-          "sessionsWithServerRestart": 9,
-          "systemErrorsTotal": 49,
-          "sessionsWithSystemError": 5,
+          "serverRestartCount": 52,
+          "sessionsWithServerRestart": 11,
+          "systemErrorsTotal": 55,
+          "sessionsWithSystemError": 7,
           "systemErrorsByType": [
             {
               "type": "stream_eof",
-              "count": 47
+              "count": 53
             },
             {
               "type": "tcp_disconnect",
@@ -569,60 +594,60 @@
           ]
         },
         "skills": {
-          "explicitTriggers": 42,
-          "explicitLoads": 27,
-          "proactiveLoads": 22,
-          "totalLoads": 49,
+          "explicitTriggers": 47,
+          "explicitLoads": 31,
+          "proactiveLoads": 26,
+          "totalLoads": 57,
           "nonInstalledSkillReadsExcluded": 11,
-          "sessionsWithAnySkill": 15,
-          "sessionsWithExplicitSkill": 8,
-          "sessionsWithProactiveSkill": 11,
-          "anySkillSessionPct": 31.25,
-          "proactiveSkillSessionPct": 22.92,
+          "sessionsWithAnySkill": 18,
+          "sessionsWithExplicitSkill": 10,
+          "sessionsWithProactiveSkill": 14,
+          "anySkillSessionPct": 31.03,
+          "proactiveSkillSessionPct": 24.14,
           "byKind": {
             "domain_task": {
               "explicitTriggers": 0,
               "explicitLoads": 0,
               "explicitEffective": 0,
-              "proactiveLoads": 16,
+              "proactiveLoads": 19,
               "proactiveRatePct": 100
             },
             "discipline": {
-              "explicitTriggers": 42,
-              "explicitLoads": 27,
-              "explicitEffective": 44,
-              "proactiveLoads": 6,
-              "proactiveRatePct": 12
+              "explicitTriggers": 47,
+              "explicitLoads": 31,
+              "explicitEffective": 49,
+              "proactiveLoads": 7,
+              "proactiveRatePct": 12.5
             }
           },
           "byScope": {
             "user_config": {
-              "explicitTriggers": 42,
-              "explicitLoads": 27,
-              "proactiveLoads": 10
+              "explicitTriggers": 47,
+              "explicitLoads": 31,
+              "proactiveLoads": 11
             },
             "builtin": {
               "explicitTriggers": 0,
               "explicitLoads": 0,
-              "proactiveLoads": 12
+              "proactiveLoads": 15
             }
           },
           "topSkills": [
             {
               "skill": "prove-it",
-              "explicitTriggers": 17,
-              "explicitLoads": 8,
+              "explicitTriggers": 18,
+              "explicitLoads": 9,
               "proactiveLoads": 0,
-              "sessions": 4,
+              "sessions": 5,
               "scope": "user_config",
               "kind": "discipline"
             },
             {
               "skill": "grill",
-              "explicitTriggers": 9,
-              "explicitLoads": 9,
+              "explicitTriggers": 11,
+              "explicitLoads": 11,
               "proactiveLoads": 0,
-              "sessions": 6,
+              "sessions": 8,
               "scope": "user_config",
               "kind": "discipline"
             },
@@ -637,10 +662,10 @@
             },
             {
               "skill": "architect",
-              "explicitTriggers": 3,
-              "explicitLoads": 2,
+              "explicitTriggers": 4,
+              "explicitLoads": 3,
               "proactiveLoads": 2,
-              "sessions": 2,
+              "sessions": 3,
               "scope": "user_config",
               "kind": "discipline"
             },
@@ -648,17 +673,26 @@
               "skill": "de-slop",
               "explicitTriggers": 3,
               "explicitLoads": 2,
-              "proactiveLoads": 0,
-              "sessions": 1,
+              "proactiveLoads": 1,
+              "sessions": 2,
               "scope": "user_config",
               "kind": "discipline"
             },
             {
+              "skill": "antigravity-guide",
+              "explicitTriggers": 0,
+              "explicitLoads": 0,
+              "proactiveLoads": 6,
+              "sessions": 6,
+              "scope": "builtin",
+              "kind": "domain_task"
+            },
+            {
               "skill": "grill-me",
-              "explicitTriggers": 4,
+              "explicitTriggers": 5,
               "explicitLoads": 0,
               "proactiveLoads": 0,
-              "sessions": 3,
+              "sessions": 4,
               "scope": "user_config",
               "kind": "discipline"
             },
@@ -666,17 +700,8 @@
               "skill": "agy-customizations",
               "explicitTriggers": 0,
               "explicitLoads": 0,
-              "proactiveLoads": 4,
-              "sessions": 4,
-              "scope": "builtin",
-              "kind": "domain_task"
-            },
-            {
-              "skill": "antigravity-guide",
-              "explicitTriggers": 0,
-              "explicitLoads": 0,
-              "proactiveLoads": 4,
-              "sessions": 4,
+              "proactiveLoads": 5,
+              "sessions": 5,
               "scope": "builtin",
               "kind": "domain_task"
             },
@@ -738,36 +763,36 @@
         },
         "scale": {
           "events": {
-            "count": 48,
+            "count": 58,
             "min": 1,
-            "p50": 24.5,
+            "p50": 24,
             "p90": 115.8,
             "max": 2143
           },
           "turns": {
-            "count": 48,
+            "count": 58,
             "min": 0,
-            "p50": 1,
-            "p90": 11,
+            "p50": 2,
+            "p90": 9.6,
             "max": 70
           },
           "durationMin": {
-            "count": 48,
+            "count": 58,
             "min": 0,
-            "p50": 4.08,
-            "p90": 766.17,
+            "p50": 5.63,
+            "p90": 490.28,
             "max": 5631.07
           },
           "sizeBuckets": {
-            "lt50": 35,
-            "b50_199": 10,
-            "b200_499": 2,
-            "ge500": 1
+            "lt50": 42,
+            "b50_199": 12,
+            "b200_499": 1,
+            "ge500": 3
           },
           "topSessionsByEvents": [
             {
               "sessionKey": "agy_02",
-              "projectKey": "proj_20",
+              "projectKey": "proj_21",
               "role": "main",
               "events": 2143,
               "turns": 70,
@@ -779,19 +804,31 @@
             },
             {
               "sessionKey": "agy_38",
-              "projectKey": "proj_30",
+              "projectKey": "proj_31",
               "role": "main",
-              "events": 498,
-              "turns": 14,
-              "calls": 294,
-              "protocolErrors": 3,
+              "events": 601,
+              "turns": 17,
+              "calls": 360,
+              "protocolErrors": 4,
               "shellNonZero": 22,
-              "durationMin": 3889.7,
-              "primaryModel": "gemini-tierA-high"
+              "durationMin": 4450,
+              "primaryModel": "gemini-tierA-xhigh"
+            },
+            {
+              "sessionKey": "agy_55",
+              "projectKey": "proj_11",
+              "role": "main",
+              "events": 587,
+              "turns": 9,
+              "calls": 343,
+              "protocolErrors": 6,
+              "shellNonZero": 5,
+              "durationMin": 238.2,
+              "primaryModel": "gemini-tierA-xhigh"
             },
             {
               "sessionKey": "agy_41",
-              "projectKey": "proj_18",
+              "projectKey": "proj_14",
               "role": "main",
               "events": 334,
               "turns": 16,
@@ -803,7 +840,7 @@
             },
             {
               "sessionKey": "agy_06",
-              "projectKey": "proj_16",
+              "projectKey": "proj_19",
               "role": "main",
               "events": 165,
               "turns": 6,
@@ -815,7 +852,7 @@
             },
             {
               "sessionKey": "agy_08",
-              "projectKey": "proj_13",
+              "projectKey": "proj_15",
               "role": "main",
               "events": 120,
               "turns": 47,
@@ -827,7 +864,7 @@
             },
             {
               "sessionKey": "agy_36",
-              "projectKey": "proj_11",
+              "projectKey": "proj_12",
               "role": "main",
               "events": 114,
               "turns": 9,
@@ -862,28 +899,16 @@
               "primaryModel": "gemini-fast-high"
             },
             {
-              "sessionKey": "agy_35",
+              "sessionKey": "agy_54",
               "projectKey": "proj_11",
               "role": "main",
-              "events": 83,
-              "turns": 2,
+              "events": 85,
+              "turns": 3,
               "calls": 58,
               "protocolErrors": 0,
-              "shellNonZero": 1,
-              "durationMin": 6.3,
-              "primaryModel": "gemini-tierB-high"
-            },
-            {
-              "sessionKey": "agy_40",
-              "projectKey": "proj_21",
-              "role": "main",
-              "events": 81,
-              "turns": 11,
-              "calls": 28,
-              "protocolErrors": 0,
               "shellNonZero": 2,
-              "durationMin": 805.7,
-              "primaryModel": "gemini-tierB-xhigh"
+              "durationMin": 10.4,
+              "primaryModel": "gemini-tierA-xhigh"
             }
           ]
         }
@@ -891,167 +916,167 @@
       "mainOnly": {
         "platform": "antigravity",
         "overview": {
-          "sessions": 31,
+          "sessions": 40,
           "roles": {
-            "main": 31,
+            "main": 40,
             "subagent": 0,
             "seeded": 0
           },
           "logVersions": {
-            "transcript.jsonl": 31
+            "transcript.jsonl": 40
           },
-          "events": 4189,
-          "turns": 251,
-          "assistantSteps": 1286,
-          "compactions": 6,
-          "toolCalls": 2310,
-          "callsPerTurn": 9.2,
-          "protocolErrors": 10,
-          "protocolErrorRatePct": 0.43,
-          "actionableErrors": 9,
-          "actionableErrorRatePct": 0.39,
+          "events": 5136,
+          "turns": 289,
+          "assistantSteps": 1573,
+          "compactions": 7,
+          "toolCalls": 2861,
+          "callsPerTurn": 9.9,
+          "protocolErrors": 18,
+          "protocolErrorRatePct": 0.63,
+          "actionableErrors": 17,
+          "actionableErrorRatePct": 0.59,
           "selfRefExcluded": 0,
           "hookInvokedCount": 0
         },
         "tokens": {
-          "uncachedInput": 42126568,
-          "cacheRead": 251047277,
+          "uncachedInput": 50968606,
+          "cacheRead": 320062354,
           "cacheWrite": 0,
-          "output": 2462112,
-          "total": 295635957,
+          "output": 2889656,
+          "total": 373920616,
           "pctOfTotal": {
-            "uncachedInput": 14.25,
-            "cacheRead": 84.92,
+            "uncachedInput": 13.63,
+            "cacheRead": 85.6,
             "cacheWrite": 0,
-            "output": 0.83
+            "output": 0.77
           },
-          "cacheHitRateOfInputPct": 85.63,
+          "cacheHitRateOfInputPct": 86.26,
           "checkpointTokens": {
-            "input": 576575,
-            "cacheRead": 2559418,
-            "output": 37956,
-            "total": 3173949
+            "input": 583013,
+            "cacheRead": 3092625,
+            "output": 44336,
+            "total": 3719974
           },
           "projcacheHitSessions": null
         },
         "cacheAttribution": {
-          "plannerStepsTotal": 1286,
-          "plannerUncachedTotal": 41549993,
+          "plannerStepsTotal": 1573,
+          "plannerUncachedTotal": 50385593,
           "buckets": [
             {
               "bucket": "after_model_switch",
-              "steps": 95,
-              "stepPct": 7.39,
-              "uncachedInput": 15276716,
-              "uncachedSharePct": 36.77,
-              "cacheRead": 8777455,
-              "cacheHitPct": 36.49,
-              "zeroCacheSteps": 53
+              "steps": 111,
+              "stepPct": 7.06,
+              "uncachedInput": 16998038,
+              "uncachedSharePct": 33.74,
+              "cacheRead": 12215006,
+              "cacheHitPct": 41.81,
+              "zeroCacheSteps": 57
             },
             {
               "bucket": "same_model_gap_gt_5m",
-              "steps": 53,
-              "stepPct": 4.12,
-              "uncachedInput": 5891805,
-              "uncachedSharePct": 14.18,
-              "cacheRead": 3941974,
-              "cacheHitPct": 40.09,
-              "zeroCacheSteps": 30
+              "steps": 64,
+              "stepPct": 4.07,
+              "uncachedInput": 7535908,
+              "uncachedSharePct": 14.96,
+              "cacheRead": 5495408,
+              "cacheHitPct": 42.17,
+              "zeroCacheSteps": 34
             },
             {
               "bucket": "same_model_gap_1_5m",
-              "steps": 146,
-              "stepPct": 11.35,
-              "uncachedInput": 6487005,
-              "uncachedSharePct": 15.61,
-              "cacheRead": 26784254,
-              "cacheHitPct": 80.5,
-              "zeroCacheSteps": 12
+              "steps": 200,
+              "stepPct": 12.71,
+              "uncachedInput": 8557639,
+              "uncachedSharePct": 16.98,
+              "cacheRead": 41537247,
+              "cacheHitPct": 82.92,
+              "zeroCacheSteps": 14
             },
             {
               "bucket": "same_model_fast_lt_1m",
-              "steps": 957,
-              "stepPct": 74.42,
-              "uncachedInput": 9424857,
-              "uncachedSharePct": 22.68,
-              "cacheRead": 208984176,
-              "cacheHitPct": 95.68,
-              "zeroCacheSteps": 6
+              "steps": 1153,
+              "stepPct": 73.3,
+              "uncachedInput": 10438633,
+              "uncachedSharePct": 20.72,
+              "cacheRead": 257722068,
+              "cacheHitPct": 96.11,
+              "zeroCacheSteps": 7
             },
             {
               "bucket": "first_step",
-              "steps": 30,
-              "stepPct": 2.33,
-              "uncachedInput": 4335130,
-              "uncachedSharePct": 10.43,
+              "steps": 39,
+              "stepPct": 2.48,
+              "uncachedInput": 6699981,
+              "uncachedSharePct": 13.3,
               "cacheRead": 0,
               "cacheHitPct": 0,
-              "zeroCacheSteps": 30
+              "zeroCacheSteps": 39
             },
             {
               "bucket": "after_checkpoint",
-              "steps": 5,
-              "stepPct": 0.39,
-              "uncachedInput": 134480,
-              "uncachedSharePct": 0.32,
+              "steps": 6,
+              "stepPct": 0.38,
+              "uncachedInput": 155394,
+              "uncachedSharePct": 0.31,
               "cacheRead": 0,
               "cacheHitPct": 0,
-              "zeroCacheSteps": 5
+              "zeroCacheSteps": 6
             }
           ],
           "modelSwitchBreakdown": {
             "byReason": [
               {
                 "reason": "plan_to_exec_handoff",
-                "steps": 47,
-                "uncachedInput": 7538353,
-                "uncachedShareOfAllPct": 18.14,
-                "cacheRead": 3239313,
-                "cacheHitPct": 30.06
+                "steps": 56,
+                "uncachedInput": 8745820,
+                "uncachedShareOfAllPct": 17.36,
+                "cacheRead": 4756189,
+                "cacheHitPct": 35.23
               },
               {
                 "reason": "new_user_turn_auto_plan",
-                "steps": 33,
-                "uncachedInput": 4854099,
-                "uncachedShareOfAllPct": 11.68,
-                "cacheRead": 4661654,
-                "cacheHitPct": 48.99
+                "steps": 36,
+                "uncachedInput": 5119004,
+                "uncachedShareOfAllPct": 10.16,
+                "cacheRead": 5437632,
+                "cacheHitPct": 51.51
               },
               {
                 "reason": "user_model_selection",
                 "steps": 9,
                 "uncachedInput": 2256703,
-                "uncachedShareOfAllPct": 5.43,
+                "uncachedShareOfAllPct": 4.48,
                 "cacheRead": 9813,
                 "cacheHitPct": 0.43
               },
               {
                 "reason": "exec_to_plan_review",
-                "steps": 6,
-                "uncachedInput": 627561,
-                "uncachedShareOfAllPct": 1.51,
-                "cacheRead": 866675,
-                "cacheHitPct": 58
+                "steps": 10,
+                "uncachedInput": 876511,
+                "uncachedShareOfAllPct": 1.74,
+                "cacheRead": 2011372,
+                "cacheHitPct": 69.65
               }
             ],
             "planExecAuto": {
-              "steps": 86,
-              "uncachedInput": 13020013,
-              "uncachedShareOfAllPct": 31.34,
-              "cacheRead": 8767642,
-              "cacheHitPct": 40.24
+              "steps": 102,
+              "uncachedInput": 14741335,
+              "uncachedShareOfAllPct": 29.26,
+              "cacheRead": 12205193,
+              "cacheHitPct": 45.29
             },
             "manualSelection": {
               "steps": 9,
               "uncachedInput": 2256703,
-              "uncachedShareOfAllPct": 5.43,
+              "uncachedShareOfAllPct": 4.48,
               "cacheRead": 9813,
               "cacheHitPct": 0.43
             }
           },
           "fastStepDropsLt50": {
-            "total": 22,
-            "zeroCache": 6,
+            "total": 24,
+            "zeroCache": 7,
             "byPredecessor": [
               {
                 "type": "SYSTEM_MESSAGE",
@@ -1059,7 +1084,7 @@
               },
               {
                 "type": "GENERIC",
-                "count": 6
+                "count": 8
               },
               {
                 "type": "USER_INPUT",
@@ -1068,94 +1093,108 @@
             ]
           },
           "sessionProfiles": {
-            "withOrchestrator": {
+            "orchestratorPlanExec": {
+              "sessions": 10,
+              "uncachedInput": 36630490,
+              "cacheRead": 280401986,
+              "cacheHitPct": 88.45,
+              "uncachedSharePct": 71.87
+            },
+            "orchestratorRouted": {
               "sessions": 2,
               "uncachedInput": 3755768,
               "cacheRead": 3254443,
               "cacheHitPct": 46.42,
-              "uncachedSharePct": 8.92
+              "uncachedSharePct": 7.37
             },
-            "multiModelNoOrch": {
-              "sessions": 11,
-              "uncachedInput": 33704625,
-              "cacheRead": 230410500,
-              "cacheHitPct": 87.24,
-              "uncachedSharePct": 80.01
+            "manualSwitchOnly": {
+              "sessions": 3,
+              "uncachedInput": 2331331,
+              "cacheRead": 8722773,
+              "cacheHitPct": 78.91,
+              "uncachedSharePct": 4.57
             },
             "singleModelOnly": {
-              "sessions": 18,
-              "uncachedInput": 4666175,
-              "cacheRead": 17382334,
-              "cacheHitPct": 78.84,
-              "uncachedSharePct": 11.08
+              "sessions": 25,
+              "uncachedInput": 8251017,
+              "cacheRead": 27683152,
+              "cacheHitPct": 77.04,
+              "uncachedSharePct": 16.19
+            },
+            "orchestratorAll": {
+              "sessions": 12,
+              "uncachedInput": 40386258,
+              "cacheRead": 283656429,
+              "cacheHitPct": 87.54,
+              "uncachedSharePct": 79.24
             }
           }
         },
         "thinking": {
           "platformSpecific": true,
-          "stepsWithThinking": 1005,
-          "totalAssistantSteps": 1286,
-          "coveragePct": 78.15,
-          "totalChars": 1067517,
-          "avgCharsWhenPresent": 1062
+          "stepsWithThinking": 1182,
+          "totalAssistantSteps": 1573,
+          "coveragePct": 75.14,
+          "totalChars": 1196141,
+          "avgCharsWhenPresent": 1012
         },
         "models": {
           "stepsByModel": [
             {
               "model": "gemini-tierA-xhigh",
-              "steps": 674,
-              "pct": 52.41
+              "steps": 880,
+              "pct": 55.94
             },
             {
               "model": "gemini-tierB-xhigh",
-              "steps": 195,
-              "pct": 15.16
+              "steps": 276,
+              "pct": 17.55
             },
             {
               "model": "gemini-tierA-high",
               "steps": 124,
-              "pct": 9.64
+              "pct": 7.88
             },
             {
               "model": "gemini-tierB-high",
               "steps": 109,
-              "pct": 8.48
+              "pct": 6.93
             },
             {
               "model": "gemini-tierC-high",
               "steps": 106,
-              "pct": 8.24
+              "pct": 6.74
             },
             {
               "model": "gemini-fast-high",
               "steps": 54,
-              "pct": 4.2
+              "pct": 3.43
             },
             {
               "model": "gemini-orchestrator",
               "steps": 20,
-              "pct": 1.56
+              "pct": 1.27
             },
             {
               "model": "claude-frontier-high",
               "steps": 4,
-              "pct": 0.31
+              "pct": 0.25
             }
           ],
           "sessionsByPrimaryModel": [
             {
               "model": "gemini-tierA-xhigh",
-              "sessions": 13
+              "sessions": 18
+            },
+            {
+              "model": "gemini-tierB-xhigh",
+              "sessions": 8
             },
             {
               "model": "gemini-tierB-high",
               "sessions": 6
             },
             {
-              "model": "gemini-tierB-xhigh",
-              "sessions": 3
-            },
-            {
               "model": "gemini-fast-high",
               "sessions": 2
             },
@@ -1168,66 +1207,73 @@
               "sessions": 2
             },
             {
-              "model": "gemini-tierA-high",
-              "sessions": 2
+              "model": "unknown",
+              "sessions": 1
             },
             {
-              "model": "unknown",
+              "model": "gemini-tierA-high",
               "sessions": 1
             }
           ],
-          "sessionsWithModelSwitch": 11,
-          "sessionsWithModelInfo": 30,
-          "multiModelSwitchRatePct": 36.67
+          "sessionsWithModelSwitch": 13,
+          "sessionsWithModelInfo": 39,
+          "multiModelSwitchRatePct": 33.33
         },
         "tools": {
           "byCategory": [
             {
               "category": "read",
-              "calls": 715,
-              "sharePct": 30.95,
-              "errors": 4,
-              "errorRatePct": 0.56
+              "calls": 827,
+              "sharePct": 28.91,
+              "errors": 5,
+              "errorRatePct": 0.6
             },
             {
               "category": "write",
-              "calls": 617,
-              "sharePct": 26.71,
-              "errors": 4,
-              "errorRatePct": 0.65
+              "calls": 735,
+              "sharePct": 25.69,
+              "errors": 8,
+              "errorRatePct": 1.09
             },
             {
               "category": "shell",
-              "calls": 523,
-              "sharePct": 22.64,
-              "errors": 0,
-              "errorRatePct": 0
-            },
-            {
-              "category": "plan",
-              "calls": 203,
-              "sharePct": 8.79,
+              "calls": 648,
+              "sharePct": 22.65,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "category": "meta",
-              "calls": 187,
-              "sharePct": 8.1,
-              "errors": 2,
-              "errorRatePct": 1.07
+              "calls": 280,
+              "sharePct": 9.79,
+              "errors": 5,
+              "errorRatePct": 1.79
+            },
+            {
+              "category": "plan",
+              "calls": 238,
+              "sharePct": 8.32,
+              "errors": 0,
+              "errorRatePct": 0
             },
             {
               "category": "web",
-              "calls": 42,
-              "sharePct": 1.82,
+              "calls": 86,
+              "sharePct": 3.01,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "category": "subagent",
-              "calls": 23,
-              "sharePct": 1,
+              "calls": 25,
+              "sharePct": 0.87,
+              "errors": 0,
+              "errorRatePct": 0
+            },
+            {
+              "category": "other",
+              "calls": 22,
+              "sharePct": 0.77,
               "errors": 0,
               "errorRatePct": 0
             }
@@ -1236,91 +1282,98 @@
             {
               "tool": "read_file",
               "category": "read",
-              "calls": 715,
-              "errors": 4,
-              "errorRatePct": 0.56
+              "calls": 827,
+              "errors": 5,
+              "errorRatePct": 0.6
             },
             {
               "tool": "run_command",
               "category": "shell",
-              "calls": 523,
+              "calls": 648,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "edit_file",
               "category": "write",
-              "calls": 512,
-              "errors": 3,
-              "errorRatePct": 0.59
+              "calls": 586,
+              "errors": 6,
+              "errorRatePct": 1.02
             },
             {
               "tool": "update_focus",
               "category": "meta",
-              "calls": 153,
-              "errors": 0,
-              "errorRatePct": 0
-            },
-            {
-              "tool": "update_steps",
-              "category": "plan",
-              "calls": 126,
+              "calls": 194,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "write_file",
               "category": "write",
-              "calls": 105,
-              "errors": 1,
-              "errorRatePct": 0.95
+              "calls": 149,
+              "errors": 2,
+              "errorRatePct": 1.34
             },
             {
-              "tool": "exit_plan_mode",
+              "tool": "update_steps",
               "category": "plan",
-              "calls": 47,
+              "calls": 146,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "search_web",
               "category": "web",
-              "calls": 42,
+              "calls": 86,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "manage_task",
               "category": "meta",
-              "calls": 32,
-              "errors": 2,
-              "errorRatePct": 6.25
+              "calls": 84,
+              "errors": 5,
+              "errorRatePct": 5.95
+            },
+            {
+              "tool": "exit_plan_mode",
+              "category": "plan",
+              "calls": 56,
+              "errors": 0,
+              "errorRatePct": 0
             },
             {
               "tool": "ask_question",
               "category": "plan",
-              "calls": 24,
+              "calls": 26,
+              "errors": 0,
+              "errorRatePct": 0
+            },
+            {
+              "tool": "schedule",
+              "category": "other",
+              "calls": 22,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "invoke_subagent",
               "category": "subagent",
-              "calls": 17,
+              "calls": 18,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "enter_plan_mode",
               "category": "plan",
-              "calls": 6,
+              "calls": 10,
               "errors": 0,
               "errorRatePct": 0
             },
             {
               "tool": "send_message",
               "category": "subagent",
-              "calls": 6,
+              "calls": 7,
               "errors": 0,
               "errorRatePct": 0
             },
@@ -1333,24 +1386,24 @@
             }
           ],
           "readVsWrite": {
-            "readCalls": 715,
-            "readErrors": 4,
-            "readErrorRatePct": 0.56,
-            "writeCalls": 617,
-            "writeErrors": 4,
-            "writeErrorRatePct": 0.65,
-            "writeToReadRatio": 1.16
+            "readCalls": 827,
+            "readErrors": 5,
+            "readErrorRatePct": 0.6,
+            "writeCalls": 735,
+            "writeErrors": 8,
+            "writeErrorRatePct": 1.09,
+            "writeToReadRatio": 1.8
           },
           "failureAttribution": [
             {
               "category": "protocol_friction",
-              "count": 9,
-              "pct": 90
+              "count": 17,
+              "pct": 94.44
             },
             {
               "category": "guardrail_block",
               "count": 1,
-              "pct": 10
+              "pct": 5.56
             },
             {
               "category": "user_cancel",
@@ -1371,14 +1424,18 @@
           "failureSubtypes": [
             {
               "subtype": "EDIT_TARGET_NOT_FOUND",
-              "count": 3
+              "count": 6
+            },
+            {
+              "subtype": "TASK_NOT_RUNNING",
+              "count": 5
             },
             {
               "subtype": "READ_BINARY",
               "count": 3
             },
             {
-              "subtype": "TASK_NOT_RUNNING",
+              "subtype": "FILE_NOT_FOUND",
               "count": 2
             },
             {
@@ -1386,21 +1443,21 @@
               "count": 1
             },
             {
-              "subtype": "FILE_NOT_FOUND",
+              "subtype": "FILE_ALREADY_EXISTS",
               "count": 1
             }
           ],
           "shell": {
-            "calls": 523,
+            "calls": 648,
             "protocolErrors": 0,
-            "nonZeroExitCount": 63,
-            "nonZeroExitRatePct": 12.05,
-            "backgroundedCount": 71
+            "nonZeroExitCount": 73,
+            "nonZeroExitRatePct": 11.27,
+            "backgroundedCount": 91
           },
           "systemErrors": [
             {
               "type": "stream_eof",
-              "count": 45
+              "count": 51
             },
             {
               "type": "tcp_disconnect",
@@ -1413,14 +1470,14 @@
           ]
         },
         "stability": {
-          "serverRestartCount": 48,
-          "sessionsWithServerRestart": 9,
-          "systemErrorsTotal": 47,
-          "sessionsWithSystemError": 4,
+          "serverRestartCount": 52,
+          "sessionsWithServerRestart": 11,
+          "systemErrorsTotal": 53,
+          "sessionsWithSystemError": 6,
           "systemErrorsByType": [
             {
               "type": "stream_eof",
-              "count": 45
+              "count": 51
             },
             {
               "type": "tcp_disconnect",
@@ -1433,60 +1490,60 @@
           ]
         },
         "skills": {
-          "explicitTriggers": 42,
-          "explicitLoads": 27,
-          "proactiveLoads": 22,
-          "totalLoads": 49,
+          "explicitTriggers": 47,
+          "explicitLoads": 31,
+          "proactiveLoads": 26,
+          "totalLoads": 57,
           "nonInstalledSkillReadsExcluded": 11,
-          "sessionsWithAnySkill": 15,
-          "sessionsWithExplicitSkill": 8,
-          "sessionsWithProactiveSkill": 11,
-          "anySkillSessionPct": 48.39,
-          "proactiveSkillSessionPct": 35.48,
+          "sessionsWithAnySkill": 18,
+          "sessionsWithExplicitSkill": 10,
+          "sessionsWithProactiveSkill": 14,
+          "anySkillSessionPct": 45,
+          "proactiveSkillSessionPct": 35,
           "byKind": {
             "domain_task": {
               "explicitTriggers": 0,
               "explicitLoads": 0,
               "explicitEffective": 0,
-              "proactiveLoads": 16,
+              "proactiveLoads": 19,
               "proactiveRatePct": 100
             },
             "discipline": {
-              "explicitTriggers": 42,
-              "explicitLoads": 27,
-              "explicitEffective": 44,
-              "proactiveLoads": 6,
-              "proactiveRatePct": 12
+              "explicitTriggers": 47,
+              "explicitLoads": 31,
+              "explicitEffective": 49,
+              "proactiveLoads": 7,
+              "proactiveRatePct": 12.5
             }
           },
           "byScope": {
             "user_config": {
-              "explicitTriggers": 42,
-              "explicitLoads": 27,
-              "proactiveLoads": 10
+              "explicitTriggers": 47,
+              "explicitLoads": 31,
+              "proactiveLoads": 11
             },
             "builtin": {
               "explicitTriggers": 0,
               "explicitLoads": 0,
-              "proactiveLoads": 12
+              "proactiveLoads": 15
             }
           },
           "topSkills": [
             {
               "skill": "prove-it",
-              "explicitTriggers": 17,
-              "explicitLoads": 8,
+              "explicitTriggers": 18,
+              "explicitLoads": 9,
               "proactiveLoads": 0,
-              "sessions": 4,
+              "sessions": 5,
               "scope": "user_config",
               "kind": "discipline"
             },
             {
               "skill": "grill",
-              "explicitTriggers": 9,
-              "explicitLoads": 9,
+              "explicitTriggers": 11,
+              "explicitLoads": 11,
               "proactiveLoads": 0,
-              "sessions": 6,
+              "sessions": 8,
               "scope": "user_config",
               "kind": "discipline"
             },
@@ -1501,10 +1558,10 @@
             },
             {
               "skill": "architect",
-              "explicitTriggers": 3,
-              "explicitLoads": 2,
+              "explicitTriggers": 4,
+              "explicitLoads": 3,
               "proactiveLoads": 2,
-              "sessions": 2,
+              "sessions": 3,
               "scope": "user_config",
               "kind": "discipline"
             },
@@ -1512,17 +1569,26 @@
               "skill": "de-slop",
               "explicitTriggers": 3,
               "explicitLoads": 2,
-              "proactiveLoads": 0,
-              "sessions": 1,
+              "proactiveLoads": 1,
+              "sessions": 2,
               "scope": "user_config",
               "kind": "discipline"
             },
             {
+              "skill": "antigravity-guide",
+              "explicitTriggers": 0,
+              "explicitLoads": 0,
+              "proactiveLoads": 6,
+              "sessions": 6,
+              "scope": "builtin",
+              "kind": "domain_task"
+            },
+            {
               "skill": "grill-me",
-              "explicitTriggers": 4,
+              "explicitTriggers": 5,
               "explicitLoads": 0,
               "proactiveLoads": 0,
-              "sessions": 3,
+              "sessions": 4,
               "scope": "user_config",
               "kind": "discipline"
             },
@@ -1530,17 +1596,8 @@
               "skill": "agy-customizations",
               "explicitTriggers": 0,
               "explicitLoads": 0,
-              "proactiveLoads": 4,
-              "sessions": 4,
-              "scope": "builtin",
-              "kind": "domain_task"
-            },
-            {
-              "skill": "antigravity-guide",
-              "explicitTriggers": 0,
-              "explicitLoads": 0,
-              "proactiveLoads": 4,
-              "sessions": 4,
+              "proactiveLoads": 5,
+              "sessions": 5,
               "scope": "builtin",
               "kind": "domain_task"
             },
@@ -1602,36 +1659,36 @@
         },
         "scale": {
           "events": {
-            "count": 31,
+            "count": 40,
             "min": 1,
-            "p50": 25,
-            "p90": 165,
+            "p50": 24.5,
+            "p90": 181.9,
             "max": 2143
           },
           "turns": {
-            "count": 31,
+            "count": 40,
             "min": 1,
             "p50": 3,
-            "p90": 14,
+            "p90": 11.5,
             "max": 70
           },
           "durationMin": {
-            "count": 31,
+            "count": 40,
             "min": 0,
-            "p50": 16.1,
-            "p90": 3889.7,
+            "p50": 11.88,
+            "p90": 1131.91,
             "max": 5631.07
           },
           "sizeBuckets": {
-            "lt50": 18,
-            "b50_199": 10,
-            "b200_499": 2,
-            "ge500": 1
+            "lt50": 24,
+            "b50_199": 12,
+            "b200_499": 1,
+            "ge500": 3
           },
           "topSessionsByEvents": [
             {
               "sessionKey": "agy_02",
-              "projectKey": "proj_20",
+              "projectKey": "proj_21",
               "role": "main",
               "events": 2143,
               "turns": 70,
@@ -1643,19 +1700,31 @@
             },
             {
               "sessionKey": "agy_38",
-              "projectKey": "proj_30",
+              "projectKey": "proj_31",
               "role": "main",
-              "events": 498,
-              "turns": 14,
-              "calls": 294,
-              "protocolErrors": 3,
+              "events": 601,
+              "turns": 17,
+              "calls": 360,
+              "protocolErrors": 4,
               "shellNonZero": 22,
-              "durationMin": 3889.7,
-              "primaryModel": "gemini-tierA-high"
+              "durationMin": 4450,
+              "primaryModel": "gemini-tierA-xhigh"
+            },
+            {
+              "sessionKey": "agy_55",
+              "projectKey": "proj_11",
+              "role": "main",
+              "events": 587,
+              "turns": 9,
+              "calls": 343,
+              "protocolErrors": 6,
+              "shellNonZero": 5,
+              "durationMin": 238.2,
+              "primaryModel": "gemini-tierA-xhigh"
             },
             {
               "sessionKey": "agy_41",
-              "projectKey": "proj_18",
+              "projectKey": "proj_14",
               "role": "main",
               "events": 334,
               "turns": 16,
@@ -1667,7 +1736,7 @@
             },
             {
               "sessionKey": "agy_06",
-              "projectKey": "proj_16",
+              "projectKey": "proj_19",
               "role": "main",
               "events": 165,
               "turns": 6,
@@ -1679,7 +1748,7 @@
             },
             {
               "sessionKey": "agy_08",
-              "projectKey": "proj_13",
+              "projectKey": "proj_15",
               "role": "main",
               "events": 120,
               "turns": 47,
@@ -1691,7 +1760,7 @@
             },
             {
               "sessionKey": "agy_36",
-              "projectKey": "proj_11",
+              "projectKey": "proj_12",
               "role": "main",
               "events": 114,
               "turns": 9,
@@ -1726,28 +1795,16 @@
               "primaryModel": "gemini-fast-high"
             },
             {
-              "sessionKey": "agy_35",
+              "sessionKey": "agy_54",
               "projectKey": "proj_11",
               "role": "main",
-              "events": 83,
-              "turns": 2,
+              "events": 85,
+              "turns": 3,
               "calls": 58,
               "protocolErrors": 0,
-              "shellNonZero": 1,
-              "durationMin": 6.3,
-              "primaryModel": "gemini-tierB-high"
-            },
-            {
-              "sessionKey": "agy_40",
-              "projectKey": "proj_21",
-              "role": "main",
-              "events": 81,
-              "turns": 11,
-              "calls": 28,
-              "protocolErrors": 0,
               "shellNonZero": 2,
-              "durationMin": 805.7,
-              "primaryModel": "gemini-tierB-xhigh"
+              "durationMin": 10.4,
+              "primaryModel": "gemini-tierA-xhigh"
             }
           ]
         }
@@ -3190,128 +3247,128 @@
     "h1_cache_and_models": {
       "dshCacheReadSharePct": 98.83,
       "dshCacheHitOfInputPct": 99.2,
-      "agyCacheReadSharePct": 84.92,
-      "agyCacheHitOfInputPct": 85.63,
-      "agyMultiModelSwitchRatePct": 36.67,
-      "agyThinkingCoveragePct": 78.15,
+      "agyCacheReadSharePct": 85.6,
+      "agyCacheHitOfInputPct": 86.26,
+      "agyMultiModelSwitchRatePct": 33.33,
+      "agyThinkingCoveragePct": 75.14,
       "agyCacheDecomposition": {
-        "plannerStepsTotal": 1286,
-        "plannerUncachedTotal": 41549993,
+        "plannerStepsTotal": 1573,
+        "plannerUncachedTotal": 50385593,
         "buckets": [
           {
             "bucket": "after_model_switch",
-            "steps": 95,
-            "stepPct": 7.39,
-            "uncachedInput": 15276716,
-            "uncachedSharePct": 36.77,
-            "cacheRead": 8777455,
-            "cacheHitPct": 36.49,
-            "zeroCacheSteps": 53
+            "steps": 111,
+            "stepPct": 7.06,
+            "uncachedInput": 16998038,
+            "uncachedSharePct": 33.74,
+            "cacheRead": 12215006,
+            "cacheHitPct": 41.81,
+            "zeroCacheSteps": 57
           },
           {
             "bucket": "same_model_gap_gt_5m",
-            "steps": 53,
-            "stepPct": 4.12,
-            "uncachedInput": 5891805,
-            "uncachedSharePct": 14.18,
-            "cacheRead": 3941974,
-            "cacheHitPct": 40.09,
-            "zeroCacheSteps": 30
+            "steps": 64,
+            "stepPct": 4.07,
+            "uncachedInput": 7535908,
+            "uncachedSharePct": 14.96,
+            "cacheRead": 5495408,
+            "cacheHitPct": 42.17,
+            "zeroCacheSteps": 34
           },
           {
             "bucket": "same_model_gap_1_5m",
-            "steps": 146,
-            "stepPct": 11.35,
-            "uncachedInput": 6487005,
-            "uncachedSharePct": 15.61,
-            "cacheRead": 26784254,
-            "cacheHitPct": 80.5,
-            "zeroCacheSteps": 12
+            "steps": 200,
+            "stepPct": 12.71,
+            "uncachedInput": 8557639,
+            "uncachedSharePct": 16.98,
+            "cacheRead": 41537247,
+            "cacheHitPct": 82.92,
+            "zeroCacheSteps": 14
           },
           {
             "bucket": "same_model_fast_lt_1m",
-            "steps": 957,
-            "stepPct": 74.42,
-            "uncachedInput": 9424857,
-            "uncachedSharePct": 22.68,
-            "cacheRead": 208984176,
-            "cacheHitPct": 95.68,
-            "zeroCacheSteps": 6
+            "steps": 1153,
+            "stepPct": 73.3,
+            "uncachedInput": 10438633,
+            "uncachedSharePct": 20.72,
+            "cacheRead": 257722068,
+            "cacheHitPct": 96.11,
+            "zeroCacheSteps": 7
           },
           {
             "bucket": "first_step",
-            "steps": 30,
-            "stepPct": 2.33,
-            "uncachedInput": 4335130,
-            "uncachedSharePct": 10.43,
+            "steps": 39,
+            "stepPct": 2.48,
+            "uncachedInput": 6699981,
+            "uncachedSharePct": 13.3,
             "cacheRead": 0,
             "cacheHitPct": 0,
-            "zeroCacheSteps": 30
+            "zeroCacheSteps": 39
           },
           {
             "bucket": "after_checkpoint",
-            "steps": 5,
-            "stepPct": 0.39,
-            "uncachedInput": 134480,
-            "uncachedSharePct": 0.32,
+            "steps": 6,
+            "stepPct": 0.38,
+            "uncachedInput": 155394,
+            "uncachedSharePct": 0.31,
             "cacheRead": 0,
             "cacheHitPct": 0,
-            "zeroCacheSteps": 5
+            "zeroCacheSteps": 6
           }
         ],
         "modelSwitchBreakdown": {
           "byReason": [
             {
               "reason": "plan_to_exec_handoff",
-              "steps": 47,
-              "uncachedInput": 7538353,
-              "uncachedShareOfAllPct": 18.14,
-              "cacheRead": 3239313,
-              "cacheHitPct": 30.06
+              "steps": 56,
+              "uncachedInput": 8745820,
+              "uncachedShareOfAllPct": 17.36,
+              "cacheRead": 4756189,
+              "cacheHitPct": 35.23
             },
             {
               "reason": "new_user_turn_auto_plan",
-              "steps": 33,
-              "uncachedInput": 4854099,
-              "uncachedShareOfAllPct": 11.68,
-              "cacheRead": 4661654,
-              "cacheHitPct": 48.99
+              "steps": 36,
+              "uncachedInput": 5119004,
+              "uncachedShareOfAllPct": 10.16,
+              "cacheRead": 5437632,
+              "cacheHitPct": 51.51
             },
             {
               "reason": "user_model_selection",
               "steps": 9,
               "uncachedInput": 2256703,
-              "uncachedShareOfAllPct": 5.43,
+              "uncachedShareOfAllPct": 4.48,
               "cacheRead": 9813,
               "cacheHitPct": 0.43
             },
             {
               "reason": "exec_to_plan_review",
-              "steps": 6,
-              "uncachedInput": 627561,
-              "uncachedShareOfAllPct": 1.51,
-              "cacheRead": 866675,
-              "cacheHitPct": 58
+              "steps": 10,
+              "uncachedInput": 876511,
+              "uncachedShareOfAllPct": 1.74,
+              "cacheRead": 2011372,
+              "cacheHitPct": 69.65
             }
           ],
           "planExecAuto": {
-            "steps": 86,
-            "uncachedInput": 13020013,
-            "uncachedShareOfAllPct": 31.34,
-            "cacheRead": 8767642,
-            "cacheHitPct": 40.24
+            "steps": 102,
+            "uncachedInput": 14741335,
+            "uncachedShareOfAllPct": 29.26,
+            "cacheRead": 12205193,
+            "cacheHitPct": 45.29
           },
           "manualSelection": {
             "steps": 9,
             "uncachedInput": 2256703,
-            "uncachedShareOfAllPct": 5.43,
+            "uncachedShareOfAllPct": 4.48,
             "cacheRead": 9813,
             "cacheHitPct": 0.43
           }
         },
         "fastStepDropsLt50": {
-          "total": 22,
-          "zeroCache": 6,
+          "total": 24,
+          "zeroCache": 7,
           "byPredecessor": [
             {
               "type": "SYSTEM_MESSAGE",
@@ -3319,7 +3376,7 @@
             },
             {
               "type": "GENERIC",
-              "count": 6
+              "count": 8
             },
             {
               "type": "USER_INPUT",
@@ -3328,26 +3385,40 @@
           ]
         },
         "sessionProfiles": {
-          "withOrchestrator": {
+          "orchestratorPlanExec": {
+            "sessions": 10,
+            "uncachedInput": 36630490,
+            "cacheRead": 280401986,
+            "cacheHitPct": 88.45,
+            "uncachedSharePct": 71.87
+          },
+          "orchestratorRouted": {
             "sessions": 2,
             "uncachedInput": 3755768,
             "cacheRead": 3254443,
             "cacheHitPct": 46.42,
-            "uncachedSharePct": 8.92
+            "uncachedSharePct": 7.37
           },
-          "multiModelNoOrch": {
-            "sessions": 11,
-            "uncachedInput": 33704625,
-            "cacheRead": 230410500,
-            "cacheHitPct": 87.24,
-            "uncachedSharePct": 80.01
+          "manualSwitchOnly": {
+            "sessions": 3,
+            "uncachedInput": 2331331,
+            "cacheRead": 8722773,
+            "cacheHitPct": 78.91,
+            "uncachedSharePct": 4.57
           },
           "singleModelOnly": {
-            "sessions": 18,
-            "uncachedInput": 4666175,
-            "cacheRead": 17382334,
-            "cacheHitPct": 78.84,
-            "uncachedSharePct": 11.08
+            "sessions": 25,
+            "uncachedInput": 8251017,
+            "cacheRead": 27683152,
+            "cacheHitPct": 77.04,
+            "uncachedSharePct": 16.19
+          },
+          "orchestratorAll": {
+            "sessions": 12,
+            "uncachedInput": 40386258,
+            "cacheRead": 283656429,
+            "cacheHitPct": 87.54,
+            "uncachedSharePct": 79.24
           }
         }
       }
@@ -3356,33 +3427,33 @@
       "dshWriteErrRatePct": 7.64,
       "dshReadErrRatePct": 2.23,
       "dshWriteToReadRatio": 3.42,
-      "agyWriteErrRatePct": 0.65,
-      "agyReadErrRatePct": 0.56,
-      "agyWriteToReadRatio": 1.16,
+      "agyWriteErrRatePct": 1.09,
+      "agyReadErrRatePct": 0.6,
+      "agyWriteToReadRatio": 1.8,
       "dshGuardrailPct": 5.56,
       "dshFrictionPct": 22.84,
-      "agyGuardrailPct": 10,
-      "agyFrictionPct": 90
+      "agyGuardrailPct": 5.56,
+      "agyFrictionPct": 94.44
     },
     "h3_shell_nonzero_blindspot": {
       "dshShellCalls": 3524,
       "dshShellProtocolErrors": 33,
       "dshShellNonZeroCount": 189,
       "dshShellNonZeroRatePct": 5.36,
-      "agyShellCalls": 523,
+      "agyShellCalls": 648,
       "agyShellProtocolErrors": 0,
-      "agyShellNonZeroCount": 63,
-      "agyShellNonZeroRatePct": 12.05
+      "agyShellNonZeroCount": 73,
+      "agyShellNonZeroRatePct": 11.27
     },
     "h4_skill_pull_vs_explicit": {
       "dshExplicitTriggers": 8,
       "dshExplicitLoads": 17,
       "dshProactiveLoads": 15,
       "dshProactiveSessionPct": 9.38,
-      "agyExplicitTriggers": 42,
-      "agyExplicitLoads": 27,
-      "agyProactiveLoads": 22,
-      "agyProactiveSessionPct": 35.48,
+      "agyExplicitTriggers": 47,
+      "agyExplicitLoads": 31,
+      "agyProactiveLoads": 26,
+      "agyProactiveSessionPct": 35,
       "skillPolarization": {
         "dsh": {
           "domain_task": {
@@ -3405,15 +3476,15 @@
             "explicitTriggers": 0,
             "explicitLoads": 0,
             "explicitEffective": 0,
-            "proactiveLoads": 16,
+            "proactiveLoads": 19,
             "proactiveRatePct": 100
           },
           "discipline": {
-            "explicitTriggers": 42,
-            "explicitLoads": 27,
-            "explicitEffective": 44,
-            "proactiveLoads": 6,
-            "proactiveRatePct": 12
+            "explicitTriggers": 47,
+            "explicitLoads": 31,
+            "explicitEffective": 49,
+            "proactiveLoads": 7,
+            "proactiveRatePct": 12.5
           }
         }
       }
@@ -3421,9 +3492,9 @@
     "h5_scale_main_vs_all": {
       "dshAllP50Events": 176,
       "dshMainP50Events": 112.5,
-      "agyAllP50Events": 24.5,
-      "agyMainP50Events": 25,
-      "agyMainCallsPerTurn": 9.2,
+      "agyAllP50Events": 24,
+      "agyMainP50Events": 24.5,
+      "agyMainCallsPerTurn": 9.9,
       "dshMainCallsPerTurn": 12,
       "dshSeededTokenSharePct": 32.94
     },
@@ -3441,14 +3512,14 @@
         ]
       },
       "agy": {
-        "serverRestartCount": 48,
-        "sessionsWithServerRestart": 9,
-        "systemErrorsTotal": 47,
-        "sessionsWithSystemError": 4,
+        "serverRestartCount": 52,
+        "sessionsWithServerRestart": 11,
+        "systemErrorsTotal": 53,
+        "sessionsWithSystemError": 6,
         "systemErrorsByType": [
           {
             "type": "stream_eof",
-            "count": 45
+            "count": 51
           },
           {
             "type": "tcp_disconnect",

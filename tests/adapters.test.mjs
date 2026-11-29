@@ -276,6 +276,8 @@ test('Antigravity adapter: installed-only skills, 4-dim cache attribution, serve
 
     // Cache attribution verification
     const ca = parent.cacheAttribution;
+    assert.equal(ca.usesOrchestratorPlanExec, true);
+    assert.equal(ca.usesOrchestratorModel, true);
     assert.equal(ca.usesOrchestrator, true);
     assert.equal(ca.buckets.first_step.steps, 1);
     assert.equal(ca.buckets.same_model_fast_lt_1m.steps, 1);
@@ -305,6 +307,71 @@ test('Antigravity adapter: installed-only skills, 4-dim cache attribution, serve
     assert.equal(parent.tools.shellNonZeroCount, 1);
     assert.equal(parent.tools.serverRestartCount, 1);
     assert.equal(parent.tools.systemErrorCounts.stream_eof, 1);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('Antigravity adapter: separates orchestratorPlanExec (no orchestrator model name) vs orchestratorRouted', () => {
+  const tmp = makeTempDir('awm-agy-orch-');
+  try {
+    const peId = 'cccccccc-cccc-cccc-cccc-cccccccccccc';
+    const rtId = 'dddddddd-dddd-dddd-dddd-dddddddddddd';
+    mkdirSync(join(tmp, peId, '.system_generated', 'logs'), { recursive: true });
+    mkdirSync(join(tmp, rtId, '.system_generated', 'logs'), { recursive: true });
+
+    const peLines = [
+      { step_index: 0, type: 'USER_INPUT', created_at: '2026-11-21T10:00:00.000Z', content: 'implement plan' },
+      {
+        step_index: 1,
+        type: 'PLANNER_RESPONSE',
+        created_at: '2026-11-21T10:00:05.000Z',
+        model: 'gemini-4-sampleA-high',
+        input_tokens: 1000,
+        cache_read_tokens: 0,
+        output_tokens: 100,
+        tool_calls: [{ name: 'exit_plan_mode', args: {} }],
+      },
+      { step_index: 2, type: 'GENERIC', created_at: '2026-11-21T10:00:06.000Z', content: 'Plan mode is off' },
+      {
+        step_index: 3,
+        type: 'PLANNER_RESPONSE',
+        created_at: '2026-11-21T10:00:10.000Z',
+        model: 'gemini-4-sampleB-xhigh',
+        input_tokens: 800,
+        cache_read_tokens: 200,
+        output_tokens: 150,
+        tool_calls: [],
+      },
+    ];
+    writeFileSync(join(tmp, peId, '.system_generated', 'logs', 'transcript.jsonl'), peLines.map((x) => JSON.stringify(x)).join('\n'));
+
+    const rtLines = [
+      { step_index: 0, type: 'USER_INPUT', created_at: '2026-11-21T11:00:00.000Z', content: 'route task' },
+      {
+        step_index: 1,
+        type: 'PLANNER_RESPONSE',
+        created_at: '2026-11-21T11:00:05.000Z',
+        model: 'gemini-orchestrator',
+        input_tokens: 500,
+        cache_read_tokens: 500,
+        output_tokens: 80,
+        tool_calls: [],
+      },
+    ];
+    writeFileSync(join(tmp, rtId, '.system_generated', 'logs', 'transcript.jsonl'), rtLines.map((x) => JSON.stringify(x)).join('\n'));
+
+    const res = loadAntigravitySessions(tmp);
+    const sPe = res.sessions.find((s) => s.rawId === peId);
+    const sRt = res.sessions.find((s) => s.rawId === rtId);
+
+    assert.equal(sPe.cacheAttribution.usesOrchestratorPlanExec, true);
+    assert.equal(sPe.cacheAttribution.usesOrchestratorModel, false);
+    assert.equal(sPe.cacheAttribution.usesOrchestrator, true);
+
+    assert.equal(sRt.cacheAttribution.usesOrchestratorPlanExec, false);
+    assert.equal(sRt.cacheAttribution.usesOrchestratorModel, true);
+    assert.equal(sRt.cacheAttribution.usesOrchestrator, true);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }

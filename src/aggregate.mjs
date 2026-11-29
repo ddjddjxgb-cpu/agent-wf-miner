@@ -25,6 +25,13 @@ const PLAN_EXEC_AUTO_REASONS = new Set([
   'new_user_turn_auto_plan',
 ]);
 
+const EXCLUSIVE_PROFILE_KEYS = [
+  'orchestratorPlanExec',
+  'orchestratorRouted',
+  'manualSwitchOnly',
+  'singleModelOnly',
+];
+
 function percentile(sortedAsc, p) {
   if (!sortedAsc.length) return 0;
   if (sortedAsc.length === 1) return sortedAsc[0];
@@ -121,11 +128,9 @@ function aggregateSlice(sessions, platform, { modelMapper, sanitizeSkill, mode, 
   let fastDropsTotal = 0;
   let fastDropsZeroCache = 0;
   const fastDropsPredecessor = {};
-  const sessionProfilesAcc = {
-    withOrchestrator: { sessions: 0, uncachedInput: 0, cacheRead: 0 },
-    multiModelNoOrch: { sessions: 0, uncachedInput: 0, cacheRead: 0 },
-    singleModelOnly: { sessions: 0, uncachedInput: 0, cacheRead: 0 },
-  };
+  const sessionProfilesAcc = Object.fromEntries(
+    EXCLUSIVE_PROFILE_KEYS.map((k) => [k, { sessions: 0, uncachedInput: 0, cacheRead: 0 }]),
+  );
 
   const sizeBuckets = { lt50: 0, b50_199: 0, b200_499: 0, ge500: 0 };
   const durationsMin = [];
@@ -218,9 +223,21 @@ function aggregateSlice(sessions, platform, { modelMapper, sanitizeSkill, mode, 
       for (const [pred, cnt] of Object.entries(s.cacheAttribution.fastStepDropsLt50?.byPredecessor ?? {})) {
         fastDropsPredecessor[pred] = (fastDropsPredecessor[pred] ?? 0) + cnt;
       }
-      const profileKey = s.cacheAttribution.usesOrchestrator
-        ? 'withOrchestrator'
-        : (s.models.switchCount > 0 ? 'multiModelNoOrch' : 'singleModelOnly');
+      let planExecSteps = 0;
+      for (const rName of PLAN_EXEC_AUTO_REASONS) {
+        planExecSteps += s.cacheAttribution.modelSwitchBreakdown?.[rName]?.steps ?? 0;
+      }
+      const hasPlanExec = s.cacheAttribution.usesOrchestratorPlanExec === true || planExecSteps > 0;
+      const hasOrchModel =
+        s.cacheAttribution.usesOrchestratorModel === true ||
+        Object.keys(s.models.stepsByRawModel).some((m) => m.toLowerCase().includes('orchestrator'));
+
+      let profileKey;
+      if (hasPlanExec) profileKey = 'orchestratorPlanExec';
+      else if (hasOrchModel) profileKey = 'orchestratorRouted';
+      else if (s.models.switchCount > 0) profileKey = 'manualSwitchOnly';
+      else profileKey = 'singleModelOnly';
+
       sessionProfilesAcc[profileKey].sessions += 1;
       sessionProfilesAcc[profileKey].uncachedInput += s.tokens.uncachedInput + s.tokens.checkpointInput;
       sessionProfilesAcc[profileKey].cacheRead += s.tokens.cacheRead + s.tokens.checkpointCacheRead;
@@ -364,19 +381,27 @@ function aggregateSlice(sessions, platform, { modelMapper, sanitizeSkill, mode, 
       };
     };
 
-    const profileUncachedSum = Object.values(sessionProfilesAcc).reduce((acc, p) => acc + p.uncachedInput, 0);
-    const sessionProfiles = Object.fromEntries(
-      Object.entries(sessionProfilesAcc).map(([k, p]) => [
-        k,
-        {
-          sessions: p.sessions,
-          uncachedInput: p.uncachedInput,
-          cacheRead: p.cacheRead,
-          cacheHitPct: ratioPct(p.cacheRead, p.uncachedInput + p.cacheRead),
-          uncachedSharePct: ratioPct(p.uncachedInput, profileUncachedSum),
-        },
-      ]),
+    const profileUncachedSum = EXCLUSIVE_PROFILE_KEYS.reduce(
+      (acc, k) => acc + sessionProfilesAcc[k].uncachedInput,
+      0,
     );
+    const toProfileRow = (p) => ({
+      sessions: p.sessions,
+      uncachedInput: p.uncachedInput,
+      cacheRead: p.cacheRead,
+      cacheHitPct: ratioPct(p.cacheRead, p.uncachedInput + p.cacheRead),
+      uncachedSharePct: ratioPct(p.uncachedInput, profileUncachedSum),
+    });
+    const sessionProfiles = Object.fromEntries(
+      EXCLUSIVE_PROFILE_KEYS.map((k) => [k, toProfileRow(sessionProfilesAcc[k])]),
+    );
+    const orchPe = sessionProfilesAcc.orchestratorPlanExec;
+    const orchRt = sessionProfilesAcc.orchestratorRouted;
+    sessionProfiles.orchestratorAll = toProfileRow({
+      sessions: orchPe.sessions + orchRt.sessions,
+      uncachedInput: orchPe.uncachedInput + orchRt.uncachedInput,
+      cacheRead: orchPe.cacheRead + orchRt.cacheRead,
+    });
 
     cacheAttribution = {
       plannerStepsTotal,

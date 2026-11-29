@@ -261,6 +261,7 @@ export function loadAntigravitySessions(agyRoot) {
       // 4-dimension cache-miss attribution
       const ca = session.cacheAttribution;
       if (curModel.toLowerCase().includes('orchestrator')) {
+        ca.usesOrchestratorModel = true;
         ca.usesOrchestrator = true;
       }
       let bucket;
@@ -273,6 +274,14 @@ export function loadAntigravitySessions(agyRoot) {
         else if (sawPlanReview || sawEnterPlan) subReason = 'exec_to_plan_review';
         else if (sawUserInput && sawModelSel) subReason = 'user_model_selection';
         else if (sawUserInput) subReason = 'new_user_turn_auto_plan';
+        if (
+          subReason === 'plan_to_exec_handoff' ||
+          subReason === 'exec_to_plan_review' ||
+          subReason === 'new_user_turn_auto_plan'
+        ) {
+          ca.usesOrchestratorPlanExec = true;
+          ca.usesOrchestrator = true;
+        }
         const sw = ca.modelSwitchBreakdown[subReason];
         sw.steps += 1;
         sw.uncachedInput += uIn;

@@ -85,3 +85,4 @@
 4. **收敛主口径至 `mainOnly`（规避 DSH `seeded` fork 继承重复计数）**：实测 `seeded` fork 会话在 `projcache` 继承父级累计 Token，占 DSH 全量 Token 约 1/3。H1–H6 与报告主视角统一切换为 `mainOnly`（看板仍保留 `全部会话` 一键对照）。
 5. **新增 Antigravity 缓存未命中四维归因与稳定性统计（H6）**：将全部 `PLANNER_RESPONSE` 步互斥归入首步、跨模型切换（Plan/Exec 自动交接 vs 手动切换）、Checkpoint 重置及同模型时间间隔三桶（`>5m`、`1–5m`、`<1m`），并追踪 `<1m` 快步骤降 `<50%` 的紧邻前驱事件；单列 `stream_eof`、`tcp_disconnect`、`llm_retry` 与 `server_restart`。
 6. **增强多源路径脱敏门禁**：从 `--agy-root` 与 `--dsh-root` 动态抽取账号段并阻断 WSL UNC 路径，源码内严禁硬编码个人用户名或内部代号。
+7. **v0.2.1 修正 Antigravity Orchestrator 会话分组口径**：不再仅按模型名包含 `orchestrator` 识别编排器会话，改为按 `orchestratorPlanExec`（发生 `plan_to_exec_handoff`/`exec_to_plan_review`/`new_user_turn_auto_plan` 双模型接力）、`orchestratorRouted`（单路由 `orchestrator`）、`manualSwitchOnly`、`singleModelOnly` 四个互斥分桶统计（四者未命中占比之和严格等于 100%），并单列非互斥汇总字段 `orchestratorAll`。

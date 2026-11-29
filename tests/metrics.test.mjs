@@ -117,7 +117,9 @@ test('Metrics invariants: schema 1.1.0, cache buckets 100%, skill polarization, 
   // Cache attribution bucket sum & session profiles
   const caShareSum = aMain.cacheAttribution.buckets.reduce((acc, b) => acc + b.uncachedSharePct, 0);
   assert.ok(Math.abs(caShareSum - 100) < 0.05, `Expected cache bucket shares ~100, got ${caShareSum}`);
-  assert.equal(aMain.cacheAttribution.sessionProfiles.multiModelNoOrch.sessions, 1);
+  assert.equal(aMain.cacheAttribution.sessionProfiles.orchestratorPlanExec.sessions, 1);
+  assert.equal(aMain.cacheAttribution.sessionProfiles.orchestratorAll.sessions, 1);
+  assert.equal(aMain.cacheAttribution.sessionProfiles.orchestratorAll.uncachedSharePct, 100);
 
   // Skill polarization & stability
   assert.equal(aMain.skills.byKind.discipline.proactiveRatePct, 0);
@@ -130,11 +132,77 @@ test('Metrics invariants: schema 1.1.0, cache buckets 100%, skill polarization, 
   const html = renderHtml(report);
   assert.ok(JSON.parse(json).schemaVersion === '1.1.0');
   assert.ok(md.includes('Antigravity 缓存未命中四维拆账'));
+  assert.ok(md.includes('orchestratorPlanExec'));
+  assert.ok(md.includes('orchestratorRouted'));
+  assert.ok(md.includes('manualSwitchOnly'));
+  assert.ok(md.includes('singleModelOnly'));
+  assert.ok(md.includes('orchestratorAll'));
+  assert.ok(!md.includes('multiModelNoOrch') && !md.includes('withOrchestrator'));
   assert.ok(md.includes('同模型 <1 分钟偶发掉缓存核查'));
   assert.ok(!md.includes('\nfalse\n'));
   assert.ok(md.includes('Skill 自主调用两极分化'));
   assert.ok(html.includes('id="btn-main" class="active"'));
   assert.ok(html.includes('chart-cache-attr'));
+  assert.ok(html.includes('Orchestrator 合计'));
   assert.ok(!html.includes('https://') && !html.includes('http://'), 'Offline HTML must not reference external URLs');
   assert.ok(!html.includes('NaN%'));
+});
+
+test('Session profiles: 4 mutually exclusive buckets sum to 100% and orchestratorAll aggregates cleanly', () => {
+  const mkAgy = (id, { uIn, cRead, model, switchCount = 0, planExec = false, orchModel = false }) => {
+    const s = createEmptySession({
+      platform: PLATFORMS.ANTIGRAVITY,
+      rawId: id,
+      rawProject: 'proj-gamma',
+      sessionRole: 'main',
+    });
+    s.assistantStepCount = 4;
+    s.tokens = { uncachedInput: uIn, cacheRead: cRead, cacheWrite: 0, output: 100, checkpointInput: 0, checkpointCacheRead: 0, checkpointOutput: 0, projcacheHit: null };
+    s.models = { stepsByRawModel: { [model]: 4 }, sequence: [model], distinctCount: switchCount > 0 ? 2 : 1, switchCount, primaryRawModel: model };
+    s.cacheAttribution.usesOrchestratorPlanExec = planExec;
+    s.cacheAttribution.usesOrchestratorModel = orchModel;
+    s.cacheAttribution.usesOrchestrator = planExec || orchModel;
+    if (planExec) {
+      s.cacheAttribution.modelSwitchBreakdown.plan_to_exec_handoff = { steps: 2, uncachedInput: uIn, cacheRead: cRead };
+    }
+    return s;
+  };
+
+  const sPlanExec = mkAgy('aaaa1111-1111-1111-1111-111111111111', { uIn: 5000, cRead: 45000, model: 'gemini-4-sampleA-high', switchCount: 2, planExec: true });
+  const sRouted = mkAgy('bbbb2222-2222-2222-2222-222222222222', { uIn: 2000, cRead: 2000, model: 'gemini-orchestrator', switchCount: 0, orchModel: true });
+  const sManual = mkAgy('cccc3333-3333-3333-3333-333333333333', { uIn: 1000, cRead: 1000, model: 'gemini-4-sampleA-high', switchCount: 1 });
+  const sSingle = mkAgy('dddd4444-4444-4444-4444-444444444444', { uIn: 2000, cRead: 18000, model: 'gemini-4-sampleA-high', switchCount: 0 });
+
+  const { report } = buildReport({
+    antigravitySessions: [sPlanExec, sRouted, sManual, sSingle],
+    dshSessions: [],
+    mode: 'public',
+  });
+
+  const sp = report.platforms.antigravity.mainOnly.cacheAttribution.sessionProfiles;
+  assert.equal(sp.orchestratorPlanExec.sessions, 1);
+  assert.equal(sp.orchestratorPlanExec.uncachedSharePct, 50);
+  assert.equal(sp.orchestratorPlanExec.cacheHitPct, 90);
+
+  assert.equal(sp.orchestratorRouted.sessions, 1);
+  assert.equal(sp.orchestratorRouted.uncachedSharePct, 20);
+  assert.equal(sp.orchestratorRouted.cacheHitPct, 50);
+
+  assert.equal(sp.manualSwitchOnly.sessions, 1);
+  assert.equal(sp.manualSwitchOnly.uncachedSharePct, 10);
+
+  assert.equal(sp.singleModelOnly.sessions, 1);
+  assert.equal(sp.singleModelOnly.uncachedSharePct, 20);
+
+  const exclusiveSum =
+    sp.orchestratorPlanExec.uncachedSharePct +
+    sp.orchestratorRouted.uncachedSharePct +
+    sp.manualSwitchOnly.uncachedSharePct +
+    sp.singleModelOnly.uncachedSharePct;
+  assert.ok(Math.abs(exclusiveSum - 100) < 0.05, `Expected exclusive shares=100, got ${exclusiveSum}`);
+
+  assert.equal(sp.orchestratorAll.sessions, sp.orchestratorPlanExec.sessions + sp.orchestratorRouted.sessions);
+  assert.equal(sp.orchestratorAll.uncachedInput, sp.orchestratorPlanExec.uncachedInput + sp.orchestratorRouted.uncachedInput);
+  assert.equal(sp.orchestratorAll.uncachedSharePct, 70);
+  assert.equal(sp.orchestratorAll.cacheHitPct, 87.04);
 });

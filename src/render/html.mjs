@@ -353,12 +353,15 @@ export function renderHtml(report) {
 
     const auto = ca.modelSwitchBreakdown.planExecAuto;
     const man = ca.modelSwitchBreakdown.manualSelection;
-    const orch = ca.sessionProfiles.withOrchestrator;
+    const orchAll = ca.sessionProfiles.orchestratorAll;
+    const orchPe = ca.sessionProfiles.orchestratorPlanExec;
+    const orchRt = ca.sessionProfiles.orchestratorRouted;
     const drops = ca.fastStepDropsLt50;
     const topPred = drops.byPredecessor[0];
     document.getElementById('note-cache-attr').textContent =
       'Plan/Exec 自动切换 ' + auto.steps + ' 步吃掉 ' + auto.uncachedShareOfAllPct.toFixed(1) + '% 未命中输入（手动切模型仅 ' + man.steps + ' 步/' + man.uncachedShareOfAllPct.toFixed(1) + '%）；' +
-      '编排器仅占 ' + orch.sessions + ' 会话（未命中 ' + orch.uncachedSharePct.toFixed(1) + '%）；<1m 快步掉破50%共 ' + drops.total + ' 步' +
+      'Orchestrator 合计 ' + orchAll.sessions + ' 会话（双模型接力 ' + orchPe.sessions + ' / 单路由 ' + orchRt.sessions + '）占未命中 ' + orchAll.uncachedSharePct.toFixed(1) + '%（接力组命中 ' + orchPe.cacheHitPct.toFixed(1) + '% vs 单路由 ' + orchRt.cacheHitPct.toFixed(1) + '%）；' +
+      '<1m 快步掉破50%共 ' + drops.total + ' 步' +
       (topPred ? '（' + topPred.count + '/' + drops.total + ' 紧随 ' + topPred.type + '）' : '') + '。';
   }
 

@@ -214,6 +214,8 @@ export function createEmptySession({
             zeroCache: 0,
             byPredecessor: {},
           },
+          usesOrchestratorPlanExec: false,
+          usesOrchestratorModel: false,
           usesOrchestrator: false,
         }
       : null,

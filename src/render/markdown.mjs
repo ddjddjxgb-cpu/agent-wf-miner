@@ -55,13 +55,19 @@ function renderCacheAttributionSection(ca) {
   L.push('');
 
   const p = ca.sessionProfiles;
-  L.push('**会话形态分组对照（澄清“是否由编排器模型引起”）**：');
+  L.push('**会话形态分组对照（四互斥分桶占比之和 = 100%，另附 Orchestrator 汇总）**：');
   L.push('');
   L.push('| 会话形态 | 会话数 | 未命中输入（含 Checkpoint） | 占全部主会话未命中比 | 整体缓存命中率 |');
   L.push('|---|---:|---:|---:|---:|');
-  L.push(`| 使用编排器模型（\`withOrchestrator\`） | ${p.withOrchestrator.sessions} | ${fmtInt(p.withOrchestrator.uncachedInput)} | ${fmtPct(p.withOrchestrator.uncachedSharePct)} | ${fmtPct(p.withOrchestrator.cacheHitPct)} |`);
-  L.push(`| 多模型自动切换（无编排器） | ${p.multiModelNoOrch.sessions} | ${fmtInt(p.multiModelNoOrch.uncachedInput)} | **${fmtPct(p.multiModelNoOrch.uncachedSharePct)}** | ${fmtPct(p.multiModelNoOrch.cacheHitPct)} |`);
+  L.push(`| Orchestrator 规划-执行双模型接力（\`orchestratorPlanExec\`） | ${p.orchestratorPlanExec.sessions} | ${fmtInt(p.orchestratorPlanExec.uncachedInput)} | **${fmtPct(p.orchestratorPlanExec.uncachedSharePct)}** | ${fmtPct(p.orchestratorPlanExec.cacheHitPct)} |`);
+  L.push(`| Orchestrator 单路由会话（\`orchestratorRouted\`） | ${p.orchestratorRouted.sessions} | ${fmtInt(p.orchestratorRouted.uncachedInput)} | ${fmtPct(p.orchestratorRouted.uncachedSharePct)} | ${fmtPct(p.orchestratorRouted.cacheHitPct)} |`);
+  L.push(`| 仅手动 / 其他多模型切换（\`manualSwitchOnly\`） | ${p.manualSwitchOnly.sessions} | ${fmtInt(p.manualSwitchOnly.uncachedInput)} | ${fmtPct(p.manualSwitchOnly.uncachedSharePct)} | ${fmtPct(p.manualSwitchOnly.cacheHitPct)} |`);
   L.push(`| 全程单模型（\`singleModelOnly\`） | ${p.singleModelOnly.sessions} | ${fmtInt(p.singleModelOnly.uncachedInput)} | ${fmtPct(p.singleModelOnly.uncachedSharePct)} | **${fmtPct(p.singleModelOnly.cacheHitPct)}** |`);
+  L.push(`| **Orchestrator 合计（汇总视图，\`orchestratorAll\`）** | **${p.orchestratorAll.sessions}** | **${fmtInt(p.orchestratorAll.uncachedInput)}** | **${fmtPct(p.orchestratorAll.uncachedSharePct)}** | **${fmtPct(p.orchestratorAll.cacheHitPct)}** |`);
+  L.push('');
+  L.push(
+    `- **口徑说明**：\`orchestratorPlanExec\` 与 \`orchestratorRouted\` 合计占总未命中输入 **${fmtPct(p.orchestratorAll.uncachedSharePct)}**（重度长工程主要经由双模型接力完成）；其中接力组内部命中率达 **${fmtPct(p.orchestratorPlanExec.cacheHitPct)}**（明显高于单路由 \`orchestratorRouted\` 的 ${fmtPct(p.orchestratorRouted.cacheHitPct)}），说明主要增量成本集中在交接切档步与长停顿 TTL 衰减。`,
+  );
   L.push('');
 
   const drops = ca.fastStepDropsLt50;

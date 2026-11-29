@@ -28,7 +28,7 @@ node --test tests/*.test.mjs
 
 ## 核心指标与 v0.2 分析维度
 
-- **Token 构成与 Antigravity 缓存四维拆账（H1）**：区分未命中输入、缓存读、输出与 `CHECKPOINT` 独立计费；将 Antigravity 规划步拆解为「跨模型切换（Plan/Exec 自动交接 vs 手动切换） / 短 TTL 停顿（1–5m、>5m） / 同模型连续快步（<1m 及 `SYSTEM_MESSAGE` 前驱掉缓存核查） / 首步与压缩重置」，并分组对照 `withOrchestrator`、`multiModelNoOrch` 与 `singleModelOnly`。
+- **Token 构成与 Antigravity 缓存四维拆账（H1）**：区分未命中输入、缓存读、输出与 `CHECKPOINT` 独立计费；将 Antigravity 规划步拆解为「跨模型切换（Plan/Exec 自动交接 vs 手动切换） / 短 TTL 停顿（1–5m、>5m） / 同模型连续快步（<1m 及 `SYSTEM_MESSAGE` 前驱掉缓存核查） / 首步与压缩重置」，并按四互斥会话形态（`orchestratorPlanExec`、`orchestratorRouted`、`manualSwitchOnly`、`singleModelOnly`）及汇总字段 `orchestratorAll` 分组对照。
 - **读写对比、四类失败归因与 Shell 盲区（H2–H3）**：同时兼容 DSH `v3`（`content[].isError`）与 `v4`（`message.isError`），将失败拆分为 `guardrail_block`、`user_cancel`、`protocol_friction`、`service_error` 与 `other_error`，并单列 Shell 非零退出码。
 - **Skill 触发两极分化（H4）**：过滤项目/归档源码中的 `SKILL.md` 误读，仅统计真实 `skill` 工具与已安装 Skill 目录，拆分「具象任务/内置型（`domain_task`）」与「反本能工程纪律型（`discipline`）」。
 - **主会话公平口径与稳定性观测（H5–H6）**：默认主视图采用 `mainOnly`（剔除 Antigravity `subagent` 与存在父会话 Token 继承的 DSH `seeded` fork），同时支持看板一键切换 `全部会话`；单列 `stream_eof`、`tcp_disconnect`、`llm_retry` 与 `server_restart` 稳定性计数。
