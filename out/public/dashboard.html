@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agent-wf-miner · 双平台 Agent 工作流实测看板</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #5b6472;
+    --line: #e2e6ee;
+    --dsh: #0f766e;
+    --dsh-soft: #ccfbf1;
+    --agy: #2563eb;
+    --agy-soft: #dbeafe;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --ok: #15803d;
+    --purple: #7c3aed;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 56px; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 20px;
+  }
+  h1 { font-size: 22px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+  }
+  .seg {
+    display: inline-flex;
+    background: #e9edf4;
+    padding: 3px;
+    border-radius: 8px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .seg button.active {
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .kpi-label { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi-pair { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; gap: 8px; }
+  .kpi-val { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tag-dsh { color: var(--dsh); }
+  .tag-agy { color: var(--agy); }
+  .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+  h2 { font-size: 15px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  svg { width: 100%; height: auto; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; background: #fafbfc; }
+  td.num, th.num { text-align: right; }
+  .pill { display: inline-block; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+  .pill-dsh { background: var(--dsh-soft); color: var(--dsh); }
+  .pill-agy { background: var(--agy-soft); color: var(--agy); }
+  .bounds { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px 18px; font-size: 13px; color: #78350f; }
+  .bounds ul { margin: 8px 0 0; padding-left: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>agent-wf-miner · 双平台 Agent 工作流实测看板</h1>
+      <div class="sub">生成于 2026-11-29T05:52:12.958Z · Schema v1.1.0 · 默认「仅主会话」公平口径 · 零外链离线单文件</div>
+    </div>
+    <div class="controls">
+      <span class="badge">PUBLIC 脱敏已校验</span>
+      <div class="seg" role="tablist" aria-label="会话视角切换">
+        <button id="btn-main" class="active" data-view="mainOnly" type="button">仅主会话</button>
+        <button id="btn-all" data-view="all" type="button">全部会话</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="kpi-grid" id="kpi-grid"></section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2><span>1. Token 构成与输入缓存命中率</span><span class="sub">H1</span></h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#0f766e"></i>缓存读 (Cache Read)</span>
+        <span><i class="dot" style="background:#f59e0b"></i>未命中输入</span>
+        <span><i class="dot" style="background:#6366f1"></i>输出 (Output)</span>
+      </div>
+      <div id="chart-tokens"></div>
+      <div id="note-tokens" class="kpi-sub"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>2. Antigravity 缓存未命中四维归因拆账</span><span class="sub">H1 深度</span></h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#dc2626"></i>跨模型切换</span>
+        <span><i class="dot" style="background:#ea580c"></i>停顿衰减 (>1m)</span>
+        <span><i class="dot" style="background:#0f766e"></i>同模型快步 (&lt;1m)</span>
+        <span><i class="dot" style="background:#64748b"></i>冷启动 / Checkpoint</span>
+      </div>
+      <div id="chart-cache-attr"></div>
+      <div id="note-cache-attr" class="kpi-sub"></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2><span>3. 读写工具失败率与错误归因拆分</span><span class="sub">H2 · H3</span></h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#16a34a"></i>护栏拦截</span>
+        <span><i class="dot" style="background:#64748b"></i>用户取消</span>
+        <span><i class="dot" style="background:#d97706"></i>协议摩擦</span>
+        <span><i class="dot" style="background:#dc2626"></i>服务/API</span>
+        <span><i class="dot" style="background:#9333ea"></i>其他</span>
+      </div>
+      <div id="chart-errors"></div>
+      <div id="note-errors" class="kpi-sub"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>4. Skill 两极分化：具象任务 vs 反本能纪律</span><span class="sub">H4</span></h2>
+      <div class="legend">
+        <span><i class="dot" style="background:#2563eb"></i>显式触发 / 点名加载</span>
+        <span><i class="dot" style="background:#0f766e"></i>Agent 无提示主动拉取</span>
+      </div>
+      <div id="chart-skills"></div>
+      <div id="note-skills" class="kpi-sub"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:18px;">
+    <h2><span>5. 会话事件规模分布与运行稳定性对比</span><span class="sub">H5 · H6</span></h2>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <div class="legend">
+          <span><i class="dot" style="background:#0f766e"></i>DSH</span>
+          <span><i class="dot" style="background:#2563eb"></i>Antigravity</span>
+        </div>
+        <div id="chart-scale"></div>
+        <div id="note-scale" class="kpi-sub"></div>
+      </div>
+      <div id="table-stability"></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:18px;">
+    <h2><span>6. 双平台工具调用与模型明细对照</span><span id="view-label" class="sub">当前视角：仅主会话</span></h2>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div id="table-tools"></div>
+      <div id="table-models"></div>
+    </div>
+  </section>
+
+  <section class="bounds">
+    <strong>统计口径边界声明（必读）</strong>
+    <ul id="boundaries-list"></ul>
+  </section>
+</div>
+
+<script id="report-data" type="application/json">{"schemaVersion":"1.1.0","generatedAt":"2026-11-29T05:52:12.958Z","mode":"public","platforms":{"antigravity":{"all":{"platform":"antigravity","overview":{"sessions":48,"roles":{"main":31,"subagent":17,"seeded":0},"logVersions":{"transcript.jsonl":48},"events":4590,"turns":251,"assistantSteps":1485,"compactions":6,"toolCalls":2487,"callsPerTurn":9.91,"protocolErrors":11,"protocolErrorRatePct":0.44,"actionableErrors":10,"actionableErrorRatePct":0.4,"selfRefExcluded":0,"hookInvokedCount":0},"tokens":{"uncachedInput":43109138,"cacheRead":257243206,"cacheWrite":0,"output":2692515,"total":303044859,"pctOfTotal":{"uncachedInput":14.23,"cacheRead":84.89,"cacheWrite":0,"output":0.89},"cacheHitRateOfInputPct":85.65,"checkpointTokens":{"input":576575,"cacheRead":2559418,"output":37956,"total":3173949},"projcacheHitSessions":null},"cacheAttribution":{"plannerStepsTotal":1485,"plannerUncachedTotal":42532563,"buckets":[{"bucket":"after_model_switch","steps":95,"stepPct":6.4,"uncachedInput":15276716,"uncachedSharePct":35.92,"cacheRead":8777455,"cacheHitPct":36.49,"zeroCacheSteps":53},{"bucket":"same_model_gap_gt_5m","steps":55,"stepPct":3.7,"uncachedInput":5904108,"uncachedSharePct":13.88,"cacheRead":3994398,"cacheHitPct":40.35,"zeroCacheSteps":31},{"bucket":"same_model_gap_1_5m","steps":150,"stepPct":10.1,"uncachedInput":6497611,"uncachedSharePct":15.28,"cacheRead":27007431,"cacheHitPct":80.61,"zeroCacheSteps":12},{"bucket":"same_model_fast_lt_1m","steps":1133,"stepPct":76.3,"uncachedInput":10215992,"uncachedSharePct":24.02,"cacheRead":214904504,"cacheHitPct":95.46,"zeroCacheSteps":7},{"bucket":"first_step","steps":47,"stepPct":3.16,"uncachedInput":4503656,"uncachedSharePct":10.59,"cacheRead":0,"cacheHitPct":0,"zeroCacheSteps":47},{"bucket":"after_checkpoint","steps":5,"stepPct":0.34,"uncachedInput":134480,"uncachedSharePct":0.32,"cacheRead":0,"cacheHitPct":0,"zeroCacheSteps":5}],"modelSwitchBreakdown":{"byReason":[{"reason":"plan_to_exec_handoff","steps":47,"uncachedInput":7538353,"uncachedShareOfAllPct":17.72,"cacheRead":3239313,"cacheHitPct":30.06},{"reason":"new_user_turn_auto_plan","steps":33,"uncachedInput":4854099,"uncachedShareOfAllPct":11.41,"cacheRead":4661654,"cacheHitPct":48.99},{"reason":"user_model_selection","steps":9,"uncachedInput":2256703,"uncachedShareOfAllPct":5.31,"cacheRead":9813,"cacheHitPct":0.43},{"reason":"exec_to_plan_review","steps":6,"uncachedInput":627561,"uncachedShareOfAllPct":1.48,"cacheRead":866675,"cacheHitPct":58}],"planExecAuto":{"steps":86,"uncachedInput":13020013,"uncachedShareOfAllPct":30.61,"cacheRead":8767642,"cacheHitPct":40.24},"manualSelection":{"steps":9,"uncachedInput":2256703,"uncachedShareOfAllPct":5.31,"cacheRead":9813,"cacheHitPct":0.43}},"fastStepDropsLt50":{"total":23,"zeroCache":7,"byPredecessor":[{"type":"SYSTEM_MESSAGE","count":14},{"type":"GENERIC","count":7},{"type":"USER_INPUT","count":2}]},"sessionProfiles":{"withOrchestrator":{"sessions":2,"uncachedInput":3755768,"cacheRead":3254443,"cacheHitPct":46.42,"uncachedSharePct":8.71},"multiModelNoOrch":{"sessions":11,"uncachedInput":33704625,"cacheRead":230410500,"cacheHitPct":87.24,"uncachedSharePct":78.18},"singleModelOnly":{"sessions":35,"uncachedInput":5648745,"cacheRead":23578263,"cacheHitPct":80.67,"uncachedSharePct":13.1}}},"thinking":{"platformSpecific":true,"stepsWithThinking":1175,"totalAssistantSteps":1485,"coveragePct":79.12,"totalChars":1205431,"avgCharsWhenPresent":1026},"models":{"stepsByModel":[{"model":"gemini-tierA-xhigh","steps":674,"pct":45.39},{"model":"gemini-tierA-tiered-high","steps":199,"pct":13.4},{"model":"gemini-tierB-xhigh","steps":195,"pct":13.13},{"model":"gemini-tierA-high","steps":124,"pct":8.35},{"model":"gemini-tierB-high","steps":109,"pct":7.34},{"model":"gemini-tierC-high","steps":106,"pct":7.14},{"model":"gemini-fast-high","steps":54,"pct":3.64},{"model":"gemini-orchestrator","steps":20,"pct":1.35},{"model":"claude-frontier-high","steps":4,"pct":0.27}],"sessionsByPrimaryModel":[{"model":"gemini-tierA-tiered-high","sessions":17},{"model":"gemini-tierA-xhigh","sessions":13},{"model":"gemini-tierB-high","sessions":6},{"model":"gemini-tierB-xhigh","sessions":3},{"model":"gemini-fast-high","sessions":2},{"model":"gemini-tierC-high","sessions":2},{"model":"gemini-orchestrator","sessions":2},{"model":"gemini-tierA-high","sessions":2},{"model":"unknown","sessions":1}],"sessionsWithModelSwitch":11,"sessionsWithModelInfo":47,"multiModelSwitchRatePct":23.4},"tools":{"byCategory":[{"category":"read","calls":729,"sharePct":29.31,"errors":4,"errorRatePct":0.55},{"category":"write","calls":617,"sharePct":24.81,"errors":4,"errorRatePct":0.65},{"category":"shell","calls":523,"sharePct":21.03,"errors":0,"errorRatePct":0},{"category":"plan","calls":203,"sharePct":8.16,"errors":0,"errorRatePct":0},{"category":"meta","calls":190,"sharePct":7.64,"errors":3,"errorRatePct":1.58},{"category":"web","calls":179,"sharePct":7.2,"errors":0,"errorRatePct":0},{"category":"subagent","calls":46,"sharePct":1.85,"errors":0,"errorRatePct":0}],"topTools":[{"tool":"read_file","category":"read","calls":729,"errors":4,"errorRatePct":0.55},{"tool":"run_command","category":"shell","calls":523,"errors":0,"errorRatePct":0},{"tool":"edit_file","category":"write","calls":512,"errors":3,"errorRatePct":0.59},{"tool":"update_focus","category":"meta","calls":153,"errors":0,"errorRatePct":0},{"tool":"webview_browser","category":"web","calls":137,"errors":0,"errorRatePct":0},{"tool":"update_steps","category":"plan","calls":126,"errors":0,"errorRatePct":0},{"tool":"write_file","category":"write","calls":105,"errors":1,"errorRatePct":0.95},{"tool":"exit_plan_mode","category":"plan","calls":47,"errors":0,"errorRatePct":0},{"tool":"search_web","category":"web","calls":42,"errors":0,"errorRatePct":0},{"tool":"manage_task","category":"meta","calls":32,"errors":2,"errorRatePct":6.25},{"tool":"send_message","category":"subagent","calls":29,"errors":0,"errorRatePct":0},{"tool":"ask_question","category":"plan","calls":24,"errors":0,"errorRatePct":0},{"tool":"invoke_subagent","category":"subagent","calls":17,"errors":0,"errorRatePct":0},{"tool":"enter_plan_mode","category":"plan","calls":6,"errors":0,"errorRatePct":0},{"tool":"generate_image","category":"meta","calls":3,"errors":1,"errorRatePct":33.33}],"readVsWrite":{"readCalls":729,"readErrors":4,"readErrorRatePct":0.55,"writeCalls":617,"writeErrors":4,"writeErrorRatePct":0.65,"writeToReadRatio":1.18},"failureAttribution":[{"category":"protocol_friction","count":9,"pct":81.82},{"category":"guardrail_block","count":1,"pct":9.09},{"category":"service_error","count":1,"pct":9.09},{"category":"user_cancel","count":0,"pct":0},{"category":"other_error","count":0,"pct":0}],"failureSubtypes":[{"subtype":"EDIT_TARGET_NOT_FOUND","count":3},{"subtype":"READ_BINARY","count":3},{"subtype":"TASK_NOT_RUNNING","count":2},{"subtype":"PLAN_MODE_HOOK","count":1},{"subtype":"FILE_NOT_FOUND","count":1},{"subtype":"SERVICE_OR_API_ERROR","count":1}],"shell":{"calls":523,"protocolErrors":0,"nonZeroExitCount":63,"nonZeroExitRatePct":12.05,"backgroundedCount":71},"systemErrors":[{"type":"stream_eof","count":47},{"type":"tcp_disconnect","count":1},{"type":"malformed_function_call","count":1}]},"stability":{"serverRestartCount":48,"sessionsWithServerRestart":9,"systemErrorsTotal":49,"sessionsWithSystemError":5,"systemErrorsByType":[{"type":"stream_eof","count":47},{"type":"tcp_disconnect","count":1},{"type":"malformed_function_call","count":1}]},"skills":{"explicitTriggers":42,"explicitLoads":27,"proactiveLoads":22,"totalLoads":49,"nonInstalledSkillReadsExcluded":11,"sessionsWithAnySkill":15,"sessionsWithExplicitSkill":8,"sessionsWithProactiveSkill":11,"anySkillSessionPct":31.25,"proactiveSkillSessionPct":22.92,"byKind":{"domain_task":{"explicitTriggers":0,"explicitLoads":0,"explicitEffective":0,"proactiveLoads":16,"proactiveRatePct":100},"discipline":{"explicitTriggers":42,"explicitLoads":27,"explicitEffective":44,"proactiveLoads":6,"proactiveRatePct":12}},"byScope":{"user_config":{"explicitTriggers":42,"explicitLoads":27,"proactiveLoads":10},"builtin":{"explicitTriggers":0,"explicitLoads":0,"proactiveLoads":12}},"topSkills":[{"skill":"prove-it","explicitTriggers":17,"explicitLoads":8,"proactiveLoads":0,"sessions":4,"scope":"user_config","kind":"discipline"},{"skill":"grill","explicitTriggers":9,"explicitLoads":9,"proactiveLoads":0,"sessions":6,"scope":"user_config","kind":"discipline"},{"skill":"tidy","explicitTriggers":5,"explicitLoads":6,"proactiveLoads":3,"sessions":7,"scope":"user_config","kind":"discipline"},{"skill":"architect","explicitTriggers":3,"explicitLoads":2,"proactiveLoads":2,"sessions":2,"scope":"user_config","kind":"discipline"},{"skill":"de-slop","explicitTriggers":3,"explicitLoads":2,"proactiveLoads":0,"sessions":1,"scope":"user_config","kind":"discipline"},{"skill":"grill-me","explicitTriggers":4,"explicitLoads":0,"proactiveLoads":0,"sessions":3,"scope":"user_config","kind":"discipline"},{"skill":"agy-customizations","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":4,"sessions":4,"scope":"builtin","kind":"domain_task"},{"skill":"antigravity-guide","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":4,"sessions":4,"scope":"builtin","kind":"domain_task"},{"skill":"ppt-master","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":4,"sessions":3,"scope":"user_config","kind":"domain_task"},{"skill":"plugin","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":2,"sessions":2,"scope":"builtin","kind":"domain_task"},{"skill":"generative-ui","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"builtin","kind":"domain_task"},{"skill":"grilling","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"user_config","kind":"discipline"},{"skill":"migrate-agent-settings","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"builtin","kind":"domain_task"},{"skill":"plan","explicitTriggers":1,"explicitLoads":0,"proactiveLoads":0,"sessions":1,"scope":"user_config","kind":"discipline"}]},"scale":{"events":{"count":48,"min":1,"p50":24.5,"p90":115.8,"max":2143},"turns":{"count":48,"min":0,"p50":1,"p90":11,"max":70},"durationMin":{"count":48,"min":0,"p50":4.08,"p90":766.17,"max":5631.07},"sizeBuckets":{"lt50":35,"b50_199":10,"b200_499":2,"ge500":1},"topSessionsByEvents":[{"sessionKey":"agy_02","projectKey":"proj_20","role":"main","events":2143,"turns":70,"calls":1271,"protocolErrors":4,"shellNonZero":23,"durationMin":5631.1,"primaryModel":"gemini-tierA-xhigh"},{"sessionKey":"agy_38","projectKey":"proj_30","role":"main","events":498,"turns":14,"calls":294,"protocolErrors":3,"shellNonZero":22,"durationMin":3889.7,"primaryModel":"gemini-tierA-high"},{"sessionKey":"agy_41","projectKey":"proj_18","role":"main","events":334,"turns":16,"calls":192,"protocolErrors":1,"shellNonZero":2,"durationMin":749.2,"primaryModel":"gemini-tierA-high"},{"sessionKey":"agy_06","projectKey":"proj_16","role":"main","events":165,"turns":6,"calls":103,"protocolErrors":1,"shellNonZero":0,"durationMin":33,"primaryModel":"gemini-tierC-high"},{"sessionKey":"agy_08","projectKey":"proj_13","role":"main","events":120,"turns":47,"calls":13,"protocolErrors":0,"shellNonZero":0,"durationMin":4622.2,"primaryModel":"gemini-tierA-xhigh"},{"sessionKey":"agy_36","projectKey":"proj_11","role":"main","events":114,"turns":9,"calls":66,"protocolErrors":0,"shellNonZero":3,"durationMin":152,"primaryModel":"gemini-tierB-high"},{"sessionKey":"agy_03","projectKey":"proj_02","role":"main","events":106,"turns":7,"calls":64,"protocolErrors":0,"shellNonZero":3,"durationMin":28.1,"primaryModel":"gemini-tierA-xhigh"},{"sessionKey":"agy_09","projectKey":"proj_02","role":"main","events":94,"turns":1,"calls":45,"protocolErrors":1,"shellNonZero":3,"durationMin":3.9,"primaryModel":"gemini-fast-high"},{"sessionKey":"agy_35","projectKey":"proj_11","role":"main","events":83,"turns":2,"calls":58,"protocolErrors":0,"shellNonZero":1,"durationMin":6.3,"primaryModel":"gemini-tierB-high"},{"sessionKey":"agy_40","projectKey":"proj_21","role":"main","events":81,"turns":11,"calls":28,"protocolErrors":0,"shellNonZero":2,"durationMin":805.7,"primaryModel":"gemini-tierB-xhigh"}]}},"mainOnly":{"platform":"antigravity","overview":{"sessions":31,"roles":{"main":31,"subagent":0,"seeded":0},"logVersions":{"transcript.jsonl":31},"events":4189,"turns":251,"assistantSteps":1286,"compactions":6,"toolCalls":2310,"callsPerTurn":9.2,"protocolErrors":10,"protocolErrorRatePct":0.43,"actionableErrors":9,"actionableErrorRatePct":0.39,"selfRefExcluded":0,"hookInvokedCount":0},"tokens":{"uncachedInput":42126568,"cacheRead":251047277,"cacheWrite":0,"output":2462112,"total":295635957,"pctOfTotal":{"uncachedInput":14.25,"cacheRead":84.92,"cacheWrite":0,"output":0.83},"cacheHitRateOfInputPct":85.63,"checkpointTokens":{"input":576575,"cacheRead":2559418,"output":37956,"total":3173949},"projcacheHitSessions":null},"cacheAttribution":{"plannerStepsTotal":1286,"plannerUncachedTotal":41549993,"buckets":[{"bucket":"after_model_switch","steps":95,"stepPct":7.39,"uncachedInput":15276716,"uncachedSharePct":36.77,"cacheRead":8777455,"cacheHitPct":36.49,"zeroCacheSteps":53},{"bucket":"same_model_gap_gt_5m","steps":53,"stepPct":4.12,"uncachedInput":5891805,"uncachedSharePct":14.18,"cacheRead":3941974,"cacheHitPct":40.09,"zeroCacheSteps":30},{"bucket":"same_model_gap_1_5m","steps":146,"stepPct":11.35,"uncachedInput":6487005,"uncachedSharePct":15.61,"cacheRead":26784254,"cacheHitPct":80.5,"zeroCacheSteps":12},{"bucket":"same_model_fast_lt_1m","steps":957,"stepPct":74.42,"uncachedInput":9424857,"uncachedSharePct":22.68,"cacheRead":208984176,"cacheHitPct":95.68,"zeroCacheSteps":6},{"bucket":"first_step","steps":30,"stepPct":2.33,"uncachedInput":4335130,"uncachedSharePct":10.43,"cacheRead":0,"cacheHitPct":0,"zeroCacheSteps":30},{"bucket":"after_checkpoint","steps":5,"stepPct":0.39,"uncachedInput":134480,"uncachedSharePct":0.32,"cacheRead":0,"cacheHitPct":0,"zeroCacheSteps":5}],"modelSwitchBreakdown":{"byReason":[{"reason":"plan_to_exec_handoff","steps":47,"uncachedInput":7538353,"uncachedShareOfAllPct":18.14,"cacheRead":3239313,"cacheHitPct":30.06},{"reason":"new_user_turn_auto_plan","steps":33,"uncachedInput":4854099,"uncachedShareOfAllPct":11.68,"cacheRead":4661654,"cacheHitPct":48.99},{"reason":"user_model_selection","steps":9,"uncachedInput":2256703,"uncachedShareOfAllPct":5.43,"cacheRead":9813,"cacheHitPct":0.43},{"reason":"exec_to_plan_review","steps":6,"uncachedInput":627561,"uncachedShareOfAllPct":1.51,"cacheRead":866675,"cacheHitPct":58}],"planExecAuto":{"steps":86,"uncachedInput":13020013,"uncachedShareOfAllPct":31.34,"cacheRead":8767642,"cacheHitPct":40.24},"manualSelection":{"steps":9,"uncachedInput":2256703,"uncachedShareOfAllPct":5.43,"cacheRead":9813,"cacheHitPct":0.43}},"fastStepDropsLt50":{"total":22,"zeroCache":6,"byPredecessor":[{"type":"SYSTEM_MESSAGE","count":14},{"type":"GENERIC","count":6},{"type":"USER_INPUT","count":2}]},"sessionProfiles":{"withOrchestrator":{"sessions":2,"uncachedInput":3755768,"cacheRead":3254443,"cacheHitPct":46.42,"uncachedSharePct":8.92},"multiModelNoOrch":{"sessions":11,"uncachedInput":33704625,"cacheRead":230410500,"cacheHitPct":87.24,"uncachedSharePct":80.01},"singleModelOnly":{"sessions":18,"uncachedInput":4666175,"cacheRead":17382334,"cacheHitPct":78.84,"uncachedSharePct":11.08}}},"thinking":{"platformSpecific":true,"stepsWithThinking":1005,"totalAssistantSteps":1286,"coveragePct":78.15,"totalChars":1067517,"avgCharsWhenPresent":1062},"models":{"stepsByModel":[{"model":"gemini-tierA-xhigh","steps":674,"pct":52.41},{"model":"gemini-tierB-xhigh","steps":195,"pct":15.16},{"model":"gemini-tierA-high","steps":124,"pct":9.64},{"model":"gemini-tierB-high","steps":109,"pct":8.48},{"model":"gemini-tierC-high","steps":106,"pct":8.24},{"model":"gemini-fast-high","steps":54,"pct":4.2},{"model":"gemini-orchestrator","steps":20,"pct":1.56},{"model":"claude-frontier-high","steps":4,"pct":0.31}],"sessionsByPrimaryModel":[{"model":"gemini-tierA-xhigh","sessions":13},{"model":"gemini-tierB-high","sessions":6},{"model":"gemini-tierB-xhigh","sessions":3},{"model":"gemini-fast-high","sessions":2},{"model":"gemini-tierC-high","sessions":2},{"model":"gemini-orchestrator","sessions":2},{"model":"gemini-tierA-high","sessions":2},{"model":"unknown","sessions":1}],"sessionsWithModelSwitch":11,"sessionsWithModelInfo":30,"multiModelSwitchRatePct":36.67},"tools":{"byCategory":[{"category":"read","calls":715,"sharePct":30.95,"errors":4,"errorRatePct":0.56},{"category":"write","calls":617,"sharePct":26.71,"errors":4,"errorRatePct":0.65},{"category":"shell","calls":523,"sharePct":22.64,"errors":0,"errorRatePct":0},{"category":"plan","calls":203,"sharePct":8.79,"errors":0,"errorRatePct":0},{"category":"meta","calls":187,"sharePct":8.1,"errors":2,"errorRatePct":1.07},{"category":"web","calls":42,"sharePct":1.82,"errors":0,"errorRatePct":0},{"category":"subagent","calls":23,"sharePct":1,"errors":0,"errorRatePct":0}],"topTools":[{"tool":"read_file","category":"read","calls":715,"errors":4,"errorRatePct":0.56},{"tool":"run_command","category":"shell","calls":523,"errors":0,"errorRatePct":0},{"tool":"edit_file","category":"write","calls":512,"errors":3,"errorRatePct":0.59},{"tool":"update_focus","category":"meta","calls":153,"errors":0,"errorRatePct":0},{"tool":"update_steps","category":"plan","calls":126,"errors":0,"errorRatePct":0},{"tool":"write_file","category":"write","calls":105,"errors":1,"errorRatePct":0.95},{"tool":"exit_plan_mode","category":"plan","calls":47,"errors":0,"errorRatePct":0},{"tool":"search_web","category":"web","calls":42,"errors":0,"errorRatePct":0},{"tool":"manage_task","category":"meta","calls":32,"errors":2,"errorRatePct":6.25},{"tool":"ask_question","category":"plan","calls":24,"errors":0,"errorRatePct":0},{"tool":"invoke_subagent","category":"subagent","calls":17,"errors":0,"errorRatePct":0},{"tool":"enter_plan_mode","category":"plan","calls":6,"errors":0,"errorRatePct":0},{"tool":"send_message","category":"subagent","calls":6,"errors":0,"errorRatePct":0},{"tool":"list_plugin_accounts","category":"meta","calls":2,"errors":0,"errorRatePct":0}],"readVsWrite":{"readCalls":715,"readErrors":4,"readErrorRatePct":0.56,"writeCalls":617,"writeErrors":4,"writeErrorRatePct":0.65,"writeToReadRatio":1.16},"failureAttribution":[{"category":"protocol_friction","count":9,"pct":90},{"category":"guardrail_block","count":1,"pct":10},{"category":"user_cancel","count":0,"pct":0},{"category":"service_error","count":0,"pct":0},{"category":"other_error","count":0,"pct":0}],"failureSubtypes":[{"subtype":"EDIT_TARGET_NOT_FOUND","count":3},{"subtype":"READ_BINARY","count":3},{"subtype":"TASK_NOT_RUNNING","count":2},{"subtype":"PLAN_MODE_HOOK","count":1},{"subtype":"FILE_NOT_FOUND","count":1}],"shell":{"calls":523,"protocolErrors":0,"nonZeroExitCount":63,"nonZeroExitRatePct":12.05,"backgroundedCount":71},"systemErrors":[{"type":"stream_eof","count":45},{"type":"tcp_disconnect","count":1},{"type":"malformed_function_call","count":1}]},"stability":{"serverRestartCount":48,"sessionsWithServerRestart":9,"systemErrorsTotal":47,"sessionsWithSystemError":4,"systemErrorsByType":[{"type":"stream_eof","count":45},{"type":"tcp_disconnect","count":1},{"type":"malformed_function_call","count":1}]},"skills":{"explicitTriggers":42,"explicitLoads":27,"proactiveLoads":22,"totalLoads":49,"nonInstalledSkillReadsExcluded":11,"sessionsWithAnySkill":15,"sessionsWithExplicitSkill":8,"sessionsWithProactiveSkill":11,"anySkillSessionPct":48.39,"proactiveSkillSessionPct":35.48,"byKind":{"domain_task":{"explicitTriggers":0,"explicitLoads":0,"explicitEffective":0,"proactiveLoads":16,"proactiveRatePct":100},"discipline":{"explicitTriggers":42,"explicitLoads":27,"explicitEffective":44,"proactiveLoads":6,"proactiveRatePct":12}},"byScope":{"user_config":{"explicitTriggers":42,"explicitLoads":27,"proactiveLoads":10},"builtin":{"explicitTriggers":0,"explicitLoads":0,"proactiveLoads":12}},"topSkills":[{"skill":"prove-it","explicitTriggers":17,"explicitLoads":8,"proactiveLoads":0,"sessions":4,"scope":"user_config","kind":"discipline"},{"skill":"grill","explicitTriggers":9,"explicitLoads":9,"proactiveLoads":0,"sessions":6,"scope":"user_config","kind":"discipline"},{"skill":"tidy","explicitTriggers":5,"explicitLoads":6,"proactiveLoads":3,"sessions":7,"scope":"user_config","kind":"discipline"},{"skill":"architect","explicitTriggers":3,"explicitLoads":2,"proactiveLoads":2,"sessions":2,"scope":"user_config","kind":"discipline"},{"skill":"de-slop","explicitTriggers":3,"explicitLoads":2,"proactiveLoads":0,"sessions":1,"scope":"user_config","kind":"discipline"},{"skill":"grill-me","explicitTriggers":4,"explicitLoads":0,"proactiveLoads":0,"sessions":3,"scope":"user_config","kind":"discipline"},{"skill":"agy-customizations","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":4,"sessions":4,"scope":"builtin","kind":"domain_task"},{"skill":"antigravity-guide","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":4,"sessions":4,"scope":"builtin","kind":"domain_task"},{"skill":"ppt-master","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":4,"sessions":3,"scope":"user_config","kind":"domain_task"},{"skill":"plugin","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":2,"sessions":2,"scope":"builtin","kind":"domain_task"},{"skill":"generative-ui","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"builtin","kind":"domain_task"},{"skill":"grilling","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"user_config","kind":"discipline"},{"skill":"migrate-agent-settings","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"builtin","kind":"domain_task"},{"skill":"plan","explicitTriggers":1,"explicitLoads":0,"proactiveLoads":0,"sessions":1,"scope":"user_config","kind":"discipline"}]},"scale":{"events":{"count":31,"min":1,"p50":25,"p90":165,"max":2143},"turns":{"count":31,"min":1,"p50":3,"p90":14,"max":70},"durationMin":{"count":31,"min":0,"p50":16.1,"p90":3889.7,"max":5631.07},"sizeBuckets":{"lt50":18,"b50_199":10,"b200_499":2,"ge500":1},"topSessionsByEvents":[{"sessionKey":"agy_02","projectKey":"proj_20","role":"main","events":2143,"turns":70,"calls":1271,"protocolErrors":4,"shellNonZero":23,"durationMin":5631.1,"primaryModel":"gemini-tierA-xhigh"},{"sessionKey":"agy_38","projectKey":"proj_30","role":"main","events":498,"turns":14,"calls":294,"protocolErrors":3,"shellNonZero":22,"durationMin":3889.7,"primaryModel":"gemini-tierA-high"},{"sessionKey":"agy_41","projectKey":"proj_18","role":"main","events":334,"turns":16,"calls":192,"protocolErrors":1,"shellNonZero":2,"durationMin":749.2,"primaryModel":"gemini-tierA-high"},{"sessionKey":"agy_06","projectKey":"proj_16","role":"main","events":165,"turns":6,"calls":103,"protocolErrors":1,"shellNonZero":0,"durationMin":33,"primaryModel":"gemini-tierC-high"},{"sessionKey":"agy_08","projectKey":"proj_13","role":"main","events":120,"turns":47,"calls":13,"protocolErrors":0,"shellNonZero":0,"durationMin":4622.2,"primaryModel":"gemini-tierA-xhigh"},{"sessionKey":"agy_36","projectKey":"proj_11","role":"main","events":114,"turns":9,"calls":66,"protocolErrors":0,"shellNonZero":3,"durationMin":152,"primaryModel":"gemini-tierB-high"},{"sessionKey":"agy_03","projectKey":"proj_02","role":"main","events":106,"turns":7,"calls":64,"protocolErrors":0,"shellNonZero":3,"durationMin":28.1,"primaryModel":"gemini-tierA-xhigh"},{"sessionKey":"agy_09","projectKey":"proj_02","role":"main","events":94,"turns":1,"calls":45,"protocolErrors":1,"shellNonZero":3,"durationMin":3.9,"primaryModel":"gemini-fast-high"},{"sessionKey":"agy_35","projectKey":"proj_11","role":"main","events":83,"turns":2,"calls":58,"protocolErrors":0,"shellNonZero":1,"durationMin":6.3,"primaryModel":"gemini-tierB-high"},{"sessionKey":"agy_40","projectKey":"proj_21","role":"main","events":81,"turns":11,"calls":28,"protocolErrors":0,"shellNonZero":2,"durationMin":805.7,"primaryModel":"gemini-tierB-xhigh"}]}}},"dsh":{"all":{"platform":"dsh","overview":{"sessions":108,"roles":{"main":96,"subagent":0,"seeded":12},"logVersions":{"v3":67,"v4":41},"events":56877,"turns":713,"assistantSteps":7708,"compactions":14,"toolCalls":8660,"callsPerTurn":12.15,"protocolErrors":227,"protocolErrorRatePct":2.62,"actionableErrors":197,"actionableErrorRatePct":2.27,"selfRefExcluded":0,"hookInvokedCount":2123},"tokens":{"uncachedInput":12112647,"cacheRead":1795383732,"cacheWrite":0,"output":6308388,"total":1813804767,"pctOfTotal":{"uncachedInput":0.67,"cacheRead":98.98,"cacheWrite":0,"output":0.35},"cacheHitRateOfInputPct":99.33,"checkpointTokens":{"input":0,"cacheRead":0,"output":0,"total":0},"projcacheHitSessions":108},"cacheAttribution":null,"thinking":null,"models":{"stepsByModel":[{"model":"deepseek-flash","steps":7579,"pct":98.25},{"model":"minimax-m3","steps":62,"pct":0.8},{"model":"deepseek-vision","steps":49,"pct":0.64},{"model":"unknown","steps":24,"pct":0.31}],"sessionsByPrimaryModel":[{"model":"deepseek-flash","sessions":91},{"model":"unknown","sessions":11},{"model":"minimax-m3","sessions":5},{"model":"deepseek-vision","sessions":1}],"sessionsWithModelSwitch":0,"sessionsWithModelInfo":97,"multiModelSwitchRatePct":0},"tools":{"byCategory":[{"category":"shell","calls":4436,"sharePct":51.22,"errors":37,"errorRatePct":0.83},{"category":"read","calls":2093,"sharePct":24.17,"errors":39,"errorRatePct":1.86},{"category":"write","calls":1236,"sharePct":14.27,"errors":93,"errorRatePct":7.52},{"category":"meta","calls":269,"sharePct":3.11,"errors":6,"errorRatePct":2.23},{"category":"web","calls":242,"sharePct":2.79,"errors":35,"errorRatePct":14.46},{"category":"plan","calls":189,"sharePct":2.18,"errors":16,"errorRatePct":8.47},{"category":"subagent","calls":100,"sharePct":1.15,"errors":0,"errorRatePct":0},{"category":"other","calls":55,"sharePct":0.64,"errors":0,"errorRatePct":0},{"category":"skill","calls":40,"sharePct":0.46,"errors":1,"errorRatePct":2.5}],"topTools":[{"tool":"bash","category":"shell","calls":2381,"errors":10,"errorRatePct":0.42},{"tool":"pwsh","category":"shell","calls":2055,"errors":27,"errorRatePct":1.31},{"tool":"read","category":"read","calls":1262,"errors":19,"errorRatePct":1.51},{"tool":"edit","category":"write","calls":680,"errors":55,"errorRatePct":8.09},{"tool":"write","category":"write","calls":536,"errors":37,"errorRatePct":6.9},{"tool":"grep","category":"read","calls":459,"errors":8,"errorRatePct":1.74},{"tool":"read_image","category":"read","calls":284,"errors":11,"errorRatePct":3.87},{"tool":"web_fetch","category":"web","calls":162,"errors":34,"errorRatePct":20.99},{"tool":"present","category":"meta","calls":124,"errors":2,"errorRatePct":1.61},{"tool":"todo_write","category":"plan","calls":89,"errors":0,"errorRatePct":0},{"tool":"job_output","category":"meta","calls":84,"errors":0,"errorRatePct":0},{"tool":"web_search","category":"web","calls":80,"errors":1,"errorRatePct":1.25},{"tool":"glob","category":"read","calls":71,"errors":0,"errorRatePct":0},{"tool":"ask_user_question","category":"plan","calls":50,"errors":3,"errorRatePct":6},{"tool":"skill","category":"skill","calls":40,"errors":1,"errorRatePct":2.5}],"readVsWrite":{"readCalls":2093,"readErrors":39,"readErrorRatePct":1.86,"writeCalls":1236,"writeErrors":93,"writeErrorRatePct":7.52,"writeToReadRatio":4.04},"failureAttribution":[{"category":"other_error","count":89,"pct":39.21},{"category":"protocol_friction","count":77,"pct":33.92},{"category":"service_error","count":31,"pct":13.66},{"category":"guardrail_block","count":17,"pct":7.49},{"category":"user_cancel","count":13,"pct":5.73}],"failureSubtypes":[{"subtype":"FS_NOT_OBSERVED","count":43},{"subtype":"WEB_FETCH_ERROR","count":27},{"subtype":"OTHER_PWSH","count":19},{"subtype":"OTHER_READ","count":19},{"subtype":"FS_STALE_VERSION","count":17},{"subtype":"USER_CANCEL","count":13},{"subtype":"OTHER_EXIT_PLAN_MODE","count":13},{"subtype":"OTHER_READ_IMAGE","count":11},{"subtype":"EDIT_TARGET_NOT_FOUND","count":10},{"subtype":"HOOK_DENY","count":10},{"subtype":"OTHER_GREP","count":8},{"subtype":"SANDBOX_DENIED","count":7},{"subtype":"FS_FILE_VANISHED","count":6},{"subtype":"TOOL_TIMEOUT","count":4},{"subtype":"OTHER_WEB_FETCH","count":4},{"subtype":"OTHER_BASH","count":4},{"subtype":"OTHER_ASK_USER_QUESTION","count":3},{"subtype":"OTHER_PRESENT","count":2},{"subtype":"OTHER_DIAGRAM_EXPORT","count":2},{"subtype":"OTHER_SKILL","count":1},{"subtype":"OTHER_DIAGRAM_READ","count":1},{"subtype":"FILE_NOT_FOUND","count":1},{"subtype":"OTHER_MOTION_VOICE","count":1},{"subtype":"OTHER_DIAGRAM_APPLY","count":1}],"shell":{"calls":4436,"protocolErrors":37,"nonZeroExitCount":233,"nonZeroExitRatePct":5.25,"backgroundedCount":0},"systemErrors":[{"type":"llm_retry","count":19}]},"stability":{"serverRestartCount":0,"sessionsWithServerRestart":0,"systemErrorsTotal":19,"sessionsWithSystemError":5,"systemErrorsByType":[{"type":"llm_retry","count":19}]},"skills":{"explicitTriggers":8,"explicitLoads":25,"proactiveLoads":15,"totalLoads":40,"nonInstalledSkillReadsExcluded":45,"sessionsWithAnySkill":34,"sessionsWithExplicitSkill":29,"sessionsWithProactiveSkill":9,"anySkillSessionPct":31.48,"proactiveSkillSessionPct":8.33,"byKind":{"domain_task":{"explicitTriggers":0,"explicitLoads":3,"explicitEffective":3,"proactiveLoads":9,"proactiveRatePct":75},"discipline":{"explicitTriggers":8,"explicitLoads":22,"explicitEffective":29,"proactiveLoads":6,"proactiveRatePct":17.14}},"byScope":{"dsh_skill":{"explicitTriggers":8,"explicitLoads":25,"proactiveLoads":15}},"topSkills":[{"skill":"agent-workflow-discipline","explicitTriggers":7,"explicitLoads":19,"proactiveLoads":3,"sessions":26,"scope":"dsh_skill","kind":"discipline"},{"skill":"software-inventory","explicitTriggers":0,"explicitLoads":2,"proactiveLoads":2,"sessions":4,"scope":"dsh_skill","kind":"domain_task"},{"skill":"parity-audit","explicitTriggers":1,"explicitLoads":1,"proactiveLoads":1,"sessions":3,"scope":"dsh_skill","kind":"discipline"},{"skill":"grilling","explicitTriggers":0,"explicitLoads":2,"proactiveLoads":1,"sessions":3,"scope":"dsh_skill","kind":"discipline"},{"skill":"humanizer-zh","explicitTriggers":0,"explicitLoads":1,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"drawai-canvas","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":2,"sessions":2,"scope":"dsh_skill","kind":"domain_task"},{"skill":"grill-me","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"discipline"},{"skill":"sound","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"drawai-video","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"hyperframes","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"hyperframes-cli","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"}]},"scale":{"events":{"count":108,"min":4,"p50":176,"p90":1273.4,"max":7057},"turns":{"count":108,"min":0,"p50":1,"p90":14,"max":163},"durationMin":{"count":108,"min":0,"p50":32.23,"p90":5753.03,"max":40404.1},"sizeBuckets":{"lt50":36,"b50_199":21,"b200_499":24,"ge500":27},"topSessionsByEvents":[{"sessionKey":"dsh_98","projectKey":"proj_06","role":"main","events":7057,"turns":163,"calls":880,"protocolErrors":11,"shellNonZero":31,"durationMin":5588.1,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_104","projectKey":"proj_08","role":"main","events":4062,"turns":61,"calls":493,"protocolErrors":13,"shellNonZero":9,"durationMin":321.6,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_29","projectKey":"proj_01","role":"seeded","events":3794,"turns":51,"calls":521,"protocolErrors":11,"shellNonZero":11,"durationMin":4224.4,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_103","projectKey":"proj_06","role":"main","events":3564,"turns":23,"calls":595,"protocolErrors":15,"shellNonZero":15,"durationMin":11262,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_31","projectKey":"proj_01","role":"seeded","events":3429,"turns":45,"calls":474,"protocolErrors":10,"shellNonZero":9,"durationMin":1267.8,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_94","projectKey":"proj_04","role":"main","events":2133,"turns":18,"calls":360,"protocolErrors":8,"shellNonZero":12,"durationMin":3691.9,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_25","projectKey":"proj_01","role":"seeded","events":2112,"turns":20,"calls":314,"protocolErrors":13,"shellNonZero":4,"durationMin":2094.3,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_73","projectKey":"proj_05","role":"main","events":1768,"turns":19,"calls":241,"protocolErrors":5,"shellNonZero":3,"durationMin":1644.6,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_62","projectKey":"proj_01","role":"main","events":1751,"turns":14,"calls":270,"protocolErrors":14,"shellNonZero":21,"durationMin":2134.9,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_28","projectKey":"proj_01","role":"seeded","events":1468,"turns":11,"calls":288,"protocolErrors":4,"shellNonZero":9,"durationMin":943.8,"primaryModel":"deepseek-flash"}]}},"mainOnly":{"platform":"dsh","overview":{"sessions":96,"roles":{"main":96,"subagent":0,"seeded":0},"logVersions":{"v3":55,"v4":41},"events":41075,"turns":518,"assistantSteps":5418,"compactions":11,"toolCalls":6217,"callsPerTurn":12,"protocolErrors":162,"protocolErrorRatePct":2.61,"actionableErrors":144,"actionableErrorRatePct":2.32,"selfRefExcluded":0,"hookInvokedCount":1107},"tokens":{"uncachedInput":9640134,"cacheRead":1202149044,"cacheWrite":0,"output":4633004,"total":1216422182,"pctOfTotal":{"uncachedInput":0.79,"cacheRead":98.83,"cacheWrite":0,"output":0.38},"cacheHitRateOfInputPct":99.2,"checkpointTokens":{"input":0,"cacheRead":0,"output":0,"total":0},"projcacheHitSessions":96},"cacheAttribution":null,"thinking":null,"models":{"stepsByModel":[{"model":"deepseek-flash","steps":5289,"pct":97.51},{"model":"minimax-m3","steps":62,"pct":1.14},{"model":"deepseek-vision","steps":49,"pct":0.9},{"model":"unknown","steps":24,"pct":0.44}],"sessionsByPrimaryModel":[{"model":"deepseek-flash","sessions":79},{"model":"unknown","sessions":11},{"model":"minimax-m3","sessions":5},{"model":"deepseek-vision","sessions":1}],"sessionsWithModelSwitch":0,"sessionsWithModelInfo":85,"multiModelSwitchRatePct":0},"tools":{"byCategory":[{"category":"shell","calls":3524,"sharePct":56.68,"errors":33,"errorRatePct":0.94},{"category":"read","calls":1434,"sharePct":23.07,"errors":32,"errorRatePct":2.23},{"category":"write","calls":589,"sharePct":9.47,"errors":45,"errorRatePct":7.64},{"category":"web","calls":226,"sharePct":3.64,"errors":32,"errorRatePct":14.16},{"category":"meta","calls":189,"sharePct":3.04,"errors":5,"errorRatePct":2.65},{"category":"plan","calls":121,"sharePct":1.95,"errors":14,"errorRatePct":11.57},{"category":"other","calls":55,"sharePct":0.88,"errors":0,"errorRatePct":0},{"category":"subagent","calls":47,"sharePct":0.76,"errors":0,"errorRatePct":0},{"category":"skill","calls":32,"sharePct":0.51,"errors":1,"errorRatePct":3.13}],"topTools":[{"tool":"bash","category":"shell","calls":2381,"errors":10,"errorRatePct":0.42},{"tool":"pwsh","category":"shell","calls":1143,"errors":23,"errorRatePct":2.01},{"tool":"read","category":"read","calls":831,"errors":16,"errorRatePct":1.93},{"tool":"write","category":"write","calls":308,"errors":25,"errorRatePct":8.12},{"tool":"read_image","category":"read","calls":284,"errors":11,"errorRatePct":3.87},{"tool":"edit","category":"write","calls":261,"errors":19,"errorRatePct":7.28},{"tool":"grep","category":"read","calls":243,"errors":4,"errorRatePct":1.65},{"tool":"web_fetch","category":"web","calls":151,"errors":31,"errorRatePct":20.53},{"tool":"web_search","category":"web","calls":75,"errors":1,"errorRatePct":1.33},{"tool":"job_output","category":"meta","calls":74,"errors":0,"errorRatePct":0},{"tool":"present","category":"meta","calls":67,"errors":1,"errorRatePct":1.49},{"tool":"todo_write","category":"plan","calls":63,"errors":0,"errorRatePct":0},{"tool":"glob","category":"read","calls":59,"errors":0,"errorRatePct":0},{"tool":"skill","category":"skill","calls":32,"errors":1,"errorRatePct":3.13},{"tool":"ask_user_question","category":"plan","calls":26,"errors":3,"errorRatePct":11.54}],"readVsWrite":{"readCalls":1434,"readErrors":32,"readErrorRatePct":2.23,"writeCalls":589,"writeErrors":45,"writeErrorRatePct":7.64,"writeToReadRatio":3.42},"failureAttribution":[{"category":"other_error","count":79,"pct":48.77},{"category":"protocol_friction","count":37,"pct":22.84},{"category":"service_error","count":28,"pct":17.28},{"category":"guardrail_block","count":9,"pct":5.56},{"category":"user_cancel","count":9,"pct":5.56}],"failureSubtypes":[{"subtype":"WEB_FETCH_ERROR","count":25},{"subtype":"FS_NOT_OBSERVED","count":21},{"subtype":"OTHER_PWSH","count":19},{"subtype":"OTHER_READ","count":16},{"subtype":"OTHER_EXIT_PLAN_MODE","count":11},{"subtype":"OTHER_READ_IMAGE","count":11},{"subtype":"USER_CANCEL","count":9},{"subtype":"FS_STALE_VERSION","count":8},{"subtype":"HOOK_DENY","count":6},{"subtype":"EDIT_TARGET_NOT_FOUND","count":5},{"subtype":"OTHER_GREP","count":4},{"subtype":"OTHER_WEB_FETCH","count":4},{"subtype":"OTHER_BASH","count":4},{"subtype":"TOOL_TIMEOUT","count":3},{"subtype":"SANDBOX_DENIED","count":3},{"subtype":"OTHER_ASK_USER_QUESTION","count":3},{"subtype":"FS_FILE_VANISHED","count":2},{"subtype":"OTHER_DIAGRAM_EXPORT","count":2},{"subtype":"OTHER_SKILL","count":1},{"subtype":"OTHER_PRESENT","count":1},{"subtype":"OTHER_DIAGRAM_READ","count":1},{"subtype":"FILE_NOT_FOUND","count":1},{"subtype":"OTHER_MOTION_VOICE","count":1},{"subtype":"OTHER_DIAGRAM_APPLY","count":1}],"shell":{"calls":3524,"protocolErrors":33,"nonZeroExitCount":189,"nonZeroExitRatePct":5.36,"backgroundedCount":0},"systemErrors":[{"type":"llm_retry","count":19}]},"stability":{"serverRestartCount":0,"sessionsWithServerRestart":0,"systemErrorsTotal":19,"sessionsWithSystemError":5,"systemErrorsByType":[{"type":"llm_retry","count":19}]},"skills":{"explicitTriggers":8,"explicitLoads":17,"proactiveLoads":15,"totalLoads":32,"nonInstalledSkillReadsExcluded":12,"sessionsWithAnySkill":26,"sessionsWithExplicitSkill":21,"sessionsWithProactiveSkill":9,"anySkillSessionPct":27.08,"proactiveSkillSessionPct":9.38,"byKind":{"domain_task":{"explicitTriggers":0,"explicitLoads":3,"explicitEffective":3,"proactiveLoads":9,"proactiveRatePct":75},"discipline":{"explicitTriggers":8,"explicitLoads":14,"explicitEffective":21,"proactiveLoads":6,"proactiveRatePct":22.22}},"byScope":{"dsh_skill":{"explicitTriggers":8,"explicitLoads":17,"proactiveLoads":15}},"topSkills":[{"skill":"agent-workflow-discipline","explicitTriggers":7,"explicitLoads":11,"proactiveLoads":3,"sessions":18,"scope":"dsh_skill","kind":"discipline"},{"skill":"software-inventory","explicitTriggers":0,"explicitLoads":2,"proactiveLoads":2,"sessions":4,"scope":"dsh_skill","kind":"domain_task"},{"skill":"parity-audit","explicitTriggers":1,"explicitLoads":1,"proactiveLoads":1,"sessions":3,"scope":"dsh_skill","kind":"discipline"},{"skill":"grilling","explicitTriggers":0,"explicitLoads":2,"proactiveLoads":1,"sessions":3,"scope":"dsh_skill","kind":"discipline"},{"skill":"humanizer-zh","explicitTriggers":0,"explicitLoads":1,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"drawai-canvas","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":2,"sessions":2,"scope":"dsh_skill","kind":"domain_task"},{"skill":"grill-me","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"discipline"},{"skill":"sound","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"drawai-video","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"hyperframes","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"},{"skill":"hyperframes-cli","explicitTriggers":0,"explicitLoads":0,"proactiveLoads":1,"sessions":1,"scope":"dsh_skill","kind":"domain_task"}]},"scale":{"events":{"count":96,"min":4,"p50":112.5,"p90":819,"max":7057},"turns":{"count":96,"min":0,"p50":1,"p90":10,"max":163},"durationMin":{"count":96,"min":0,"p50":22.7,"p90":6194.42,"max":40404.1},"sizeBuckets":{"lt50":36,"b50_199":20,"b200_499":22,"ge500":18},"topSessionsByEvents":[{"sessionKey":"dsh_98","projectKey":"proj_06","role":"main","events":7057,"turns":163,"calls":880,"protocolErrors":11,"shellNonZero":31,"durationMin":5588.1,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_104","projectKey":"proj_08","role":"main","events":4062,"turns":61,"calls":493,"protocolErrors":13,"shellNonZero":9,"durationMin":321.6,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_103","projectKey":"proj_06","role":"main","events":3564,"turns":23,"calls":595,"protocolErrors":15,"shellNonZero":15,"durationMin":11262,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_94","projectKey":"proj_04","role":"main","events":2133,"turns":18,"calls":360,"protocolErrors":8,"shellNonZero":12,"durationMin":3691.9,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_73","projectKey":"proj_05","role":"main","events":1768,"turns":19,"calls":241,"protocolErrors":5,"shellNonZero":3,"durationMin":1644.6,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_62","projectKey":"proj_01","role":"main","events":1751,"turns":14,"calls":270,"protocolErrors":14,"shellNonZero":21,"durationMin":2134.9,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_90","projectKey":"proj_04","role":"main","events":1259,"turns":37,"calls":158,"protocolErrors":1,"shellNonZero":6,"durationMin":1347.9,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_64","projectKey":"proj_07","role":"main","events":1023,"turns":7,"calls":147,"protocolErrors":2,"shellNonZero":4,"durationMin":40404.1,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_97","projectKey":"proj_06","role":"main","events":869,"turns":8,"calls":143,"protocolErrors":4,"shellNonZero":9,"durationMin":41.2,"primaryModel":"deepseek-flash"},{"sessionKey":"dsh_80","projectKey":"proj_01","role":"main","events":853,"turns":11,"calls":118,"protocolErrors":5,"shellNonZero":1,"durationMin":10381.6,"primaryModel":"deepseek-flash"}]}}}},"hypotheses":{"h1_cache_and_models":{"dshCacheReadSharePct":98.83,"dshCacheHitOfInputPct":99.2,"agyCacheReadSharePct":84.92,"agyCacheHitOfInputPct":85.63,"agyMultiModelSwitchRatePct":36.67,"agyThinkingCoveragePct":78.15,"agyCacheDecomposition":{"plannerStepsTotal":1286,"plannerUncachedTotal":41549993,"buckets":[{"bucket":"after_model_switch","steps":95,"stepPct":7.39,"uncachedInput":15276716,"uncachedSharePct":36.77,"cacheRead":8777455,"cacheHitPct":36.49,"zeroCacheSteps":53},{"bucket":"same_model_gap_gt_5m","steps":53,"stepPct":4.12,"uncachedInput":5891805,"uncachedSharePct":14.18,"cacheRead":3941974,"cacheHitPct":40.09,"zeroCacheSteps":30},{"bucket":"same_model_gap_1_5m","steps":146,"stepPct":11.35,"uncachedInput":6487005,"uncachedSharePct":15.61,"cacheRead":26784254,"cacheHitPct":80.5,"zeroCacheSteps":12},{"bucket":"same_model_fast_lt_1m","steps":957,"stepPct":74.42,"uncachedInput":9424857,"uncachedSharePct":22.68,"cacheRead":208984176,"cacheHitPct":95.68,"zeroCacheSteps":6},{"bucket":"first_step","steps":30,"stepPct":2.33,"uncachedInput":4335130,"uncachedSharePct":10.43,"cacheRead":0,"cacheHitPct":0,"zeroCacheSteps":30},{"bucket":"after_checkpoint","steps":5,"stepPct":0.39,"uncachedInput":134480,"uncachedSharePct":0.32,"cacheRead":0,"cacheHitPct":0,"zeroCacheSteps":5}],"modelSwitchBreakdown":{"byReason":[{"reason":"plan_to_exec_handoff","steps":47,"uncachedInput":7538353,"uncachedShareOfAllPct":18.14,"cacheRead":3239313,"cacheHitPct":30.06},{"reason":"new_user_turn_auto_plan","steps":33,"uncachedInput":4854099,"uncachedShareOfAllPct":11.68,"cacheRead":4661654,"cacheHitPct":48.99},{"reason":"user_model_selection","steps":9,"uncachedInput":2256703,"uncachedShareOfAllPct":5.43,"cacheRead":9813,"cacheHitPct":0.43},{"reason":"exec_to_plan_review","steps":6,"uncachedInput":627561,"uncachedShareOfAllPct":1.51,"cacheRead":866675,"cacheHitPct":58}],"planExecAuto":{"steps":86,"uncachedInput":13020013,"uncachedShareOfAllPct":31.34,"cacheRead":8767642,"cacheHitPct":40.24},"manualSelection":{"steps":9,"uncachedInput":2256703,"uncachedShareOfAllPct":5.43,"cacheRead":9813,"cacheHitPct":0.43}},"fastStepDropsLt50":{"total":22,"zeroCache":6,"byPredecessor":[{"type":"SYSTEM_MESSAGE","count":14},{"type":"GENERIC","count":6},{"type":"USER_INPUT","count":2}]},"sessionProfiles":{"withOrchestrator":{"sessions":2,"uncachedInput":3755768,"cacheRead":3254443,"cacheHitPct":46.42,"uncachedSharePct":8.92},"multiModelNoOrch":{"sessions":11,"uncachedInput":33704625,"cacheRead":230410500,"cacheHitPct":87.24,"uncachedSharePct":80.01},"singleModelOnly":{"sessions":18,"uncachedInput":4666175,"cacheRead":17382334,"cacheHitPct":78.84,"uncachedSharePct":11.08}}}},"h2_write_vs_read_and_attribution":{"dshWriteErrRatePct":7.64,"dshReadErrRatePct":2.23,"dshWriteToReadRatio":3.42,"agyWriteErrRatePct":0.65,"agyReadErrRatePct":0.56,"agyWriteToReadRatio":1.16,"dshGuardrailPct":5.56,"dshFrictionPct":22.84,"agyGuardrailPct":10,"agyFrictionPct":90},"h3_shell_nonzero_blindspot":{"dshShellCalls":3524,"dshShellProtocolErrors":33,"dshShellNonZeroCount":189,"dshShellNonZeroRatePct":5.36,"agyShellCalls":523,"agyShellProtocolErrors":0,"agyShellNonZeroCount":63,"agyShellNonZeroRatePct":12.05},"h4_skill_pull_vs_explicit":{"dshExplicitTriggers":8,"dshExplicitLoads":17,"dshProactiveLoads":15,"dshProactiveSessionPct":9.38,"agyExplicitTriggers":42,"agyExplicitLoads":27,"agyProactiveLoads":22,"agyProactiveSessionPct":35.48,"skillPolarization":{"dsh":{"domain_task":{"explicitTriggers":0,"explicitLoads":3,"explicitEffective":3,"proactiveLoads":9,"proactiveRatePct":75},"discipline":{"explicitTriggers":8,"explicitLoads":14,"explicitEffective":21,"proactiveLoads":6,"proactiveRatePct":22.22}},"agy":{"domain_task":{"explicitTriggers":0,"explicitLoads":0,"explicitEffective":0,"proactiveLoads":16,"proactiveRatePct":100},"discipline":{"explicitTriggers":42,"explicitLoads":27,"explicitEffective":44,"proactiveLoads":6,"proactiveRatePct":12}}}},"h5_scale_main_vs_all":{"dshAllP50Events":176,"dshMainP50Events":112.5,"agyAllP50Events":24.5,"agyMainP50Events":25,"agyMainCallsPerTurn":9.2,"dshMainCallsPerTurn":12,"dshSeededTokenSharePct":32.94},"h6_stability_and_interruptions":{"dsh":{"serverRestartCount":0,"sessionsWithServerRestart":0,"systemErrorsTotal":19,"sessionsWithSystemError":5,"systemErrorsByType":[{"type":"llm_retry","count":19}]},"agy":{"serverRestartCount":48,"sessionsWithServerRestart":9,"systemErrorsTotal":47,"sessionsWithSystemError":4,"systemErrorsByType":[{"type":"stream_eof","count":45},{"type":"tcp_disconnect","count":1},{"type":"malformed_function_call","count":1}]}}},"boundaries":["样本为截止生成时刻的本机日志快照（仅主会话 mainOnly 作为主对照口径，同时保留全部会话 all 视角），非静态终值。","DSH seeded（fork 派生）会话在 projcache 中存在继承父会话累计 Token 的现象，故主对比表及假设 H1–H6 均采用剔除 seeded / subagent 后的 mainOnly 口径。","工具协议错误率兼容 DSH v3（content[].isError）与 v4（message.isError / data.isError）以及 Antigravity（GENERIC status=ERROR/CANCELED），属显式标记下界；Shell 非零退出码由输出正文提取，单独列示。","Skill 统计仅计入真实 skill 工具调用及已安装 Skill 目录下的 SKILL.md 读取，自动剔除对项目/归档源码内 SKILL.md 的研究性读取。","Antigravity 日志无独立 thinking_tokens 字段，仅统计 thinking 步覆盖率与字符量；CHECKPOINT 计费已单独列出；stream_eof 与 server_restart 受本机代理与网络路由稳定性直接影响。","本报告仅陈述可复算统计事实，不主张跨平台因果归因；双平台任务复杂度与时间窗口存在差异。"]}</script>
+<script>
+(function () {
+  const report = JSON.parse(document.getElementById('report-data').textContent);
+  let currentView = 'mainOnly';
+
+  const fmtInt = (n) => Number(n || 0).toLocaleString('en-US');
+  const fmtM = (n) => {
+    const v = Number(n || 0);
+    if (v >= 1e8) return (v / 1e8).toFixed(2) + '亿';
+    if (v >= 1e4) return (v / 1e4).toFixed(1) + '万';
+    return fmtInt(v);
+  };
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  function renderKpis(dsh, agy) {
+    const dshDisc = (dsh.skills.byKind && dsh.skills.byKind.discipline) || { proactiveRatePct: 0, explicitEffective: 0, proactiveLoads: 0 };
+    const agyDisc = (agy.skills.byKind && agy.skills.byKind.discipline) || { proactiveRatePct: 0, explicitEffective: 0, proactiveLoads: 0 };
+    const items = [
+      {
+        label: '会话数 / 事件总量',
+        dsh: fmtInt(dsh.overview.sessions) + ' 会话',
+        agy: fmtInt(agy.overview.sessions) + ' 会话',
+        sub: 'DSH ' + fmtInt(dsh.overview.events) + ' 事件 · AGY ' + fmtInt(agy.overview.events) + ' 事件'
+      },
+      {
+        label: '输入缓存命中率 (Cache Hit)',
+        dsh: dsh.tokens.cacheHitRateOfInputPct.toFixed(1) + '%',
+        agy: agy.tokens.cacheHitRateOfInputPct.toFixed(1) + '%',
+        sub: '总计 DSH ' + fmtM(dsh.tokens.total) + ' · AGY ' + fmtM(agy.tokens.total) + ' tokens'
+      },
+      {
+        label: '写 / 读工具失败率倍差',
+        dsh: (dsh.tools.readVsWrite.writeToReadRatio ?? 'N/A') + 'x',
+        agy: (agy.tools.readVsWrite.writeToReadRatio ?? 'N/A') + 'x',
+        sub: '协议错误率 DSH ' + dsh.overview.protocolErrorRatePct.toFixed(2) + '% · AGY ' + agy.overview.protocolErrorRatePct.toFixed(2) + '%'
+      },
+      {
+        label: 'Shell 非零退出码率',
+        dsh: dsh.tools.shell.nonZeroExitRatePct.toFixed(1) + '%',
+        agy: agy.tools.shell.nonZeroExitRatePct.toFixed(1) + '%',
+        sub: 'DSH ' + dsh.tools.shell.nonZeroExitCount + '/' + dsh.tools.shell.calls + ' · AGY ' + agy.tools.shell.nonZeroExitCount + '/' + agy.tools.shell.calls
+      },
+      {
+        label: '纪律型 Skill 主动率',
+        dsh: dshDisc.proactiveRatePct.toFixed(0) + '%',
+        agy: agyDisc.proactiveRatePct.toFixed(0) + '%',
+        sub: '显式/自主：DSH ' + dshDisc.explicitEffective + '/' + dshDisc.proactiveLoads + ' · AGY ' + agyDisc.explicitEffective + '/' + agyDisc.proactiveLoads
+      }
+    ];
+
+    document.getElementById('kpi-grid').innerHTML = items.map((it) => (
+      '<div class="card">' +
+        '<div class="kpi-label">' + esc(it.label) + '</div>' +
+        '<div class="kpi-pair">' +
+          '<div><span class="pill pill-dsh">DSH</span> <span class="kpi-val tag-dsh">' + esc(it.dsh) + '</span></div>' +
+          '<div><span class="pill pill-agy">AGY</span> <span class="kpi-val tag-agy">' + esc(it.agy) + '</span></div>' +
+        '</div>' +
+        '<div class="kpi-sub">' + esc(it.sub) + '</div>' +
+      '</div>'
+    )).join('');
+  }
+
+  function renderTokensChart(dsh, agy) {
+    const rows = [
+      { name: 'DSH', t: dsh.tokens },
+      { name: 'Antigravity', t: agy.tokens }
+    ];
+    const W = 540, H = 148;
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-label="Token 构成对比">';
+    rows.forEach((r, idx) => {
+      const y = 18 + idx * 64;
+      const tot = Math.max(r.t.total, 1);
+      const wCache = (r.t.cacheRead / tot) * 390;
+      const wUncached = (r.t.uncachedInput / tot) * 390;
+      const wOut = Math.max(0, 390 - wCache - wUncached);
+      svg += '<text x="0" y="' + (y + 15) + '" font-size="12" font-weight="600" fill="#111827">' + esc(r.name) + '</text>';
+      svg += '<rect x="92" y="' + y + '" width="' + wCache.toFixed(1) + '" height="22" fill="#0f766e" rx="2"/>';
+      svg += '<rect x="' + (92 + wCache).toFixed(1) + '" y="' + y + '" width="' + wUncached.toFixed(1) + '" height="22" fill="#f59e0b"/>';
+      svg += '<rect x="' + (92 + wCache + wUncached).toFixed(1) + '" y="' + y + '" width="' + wOut.toFixed(1) + '" height="22" fill="#6366f1" rx="2"/>';
+      svg += '<text x="536" y="' + (y + 15) + '" font-size="11" font-weight="600" fill="#374151" text-anchor="end">' + r.t.cacheHitRateOfInputPct.toFixed(1) + '%</text>';
+      svg += '<text x="92" y="' + (y + 39) + '" font-size="11" fill="#5b6472">缓存读 ' + r.t.pctOfTotal.cacheRead.toFixed(1) + '% · 未命中 ' + r.t.pctOfTotal.uncachedInput.toFixed(1) + '% · 输出 ' + r.t.pctOfTotal.output.toFixed(1) + '%</text>';
+    });
+    svg += '</svg>';
+    document.getElementById('chart-tokens').innerHTML = svg;
+    const think = agy.thinking ? ('AGY Thinking 覆盖 ' + agy.thinking.coveragePct.toFixed(1) + '% 规划步（' + fmtM(agy.thinking.totalChars) + ' 字符）') : '';
+    document.getElementById('note-tokens').textContent = 'AGY 会话内多模型切换率：' + agy.models.multiModelSwitchRatePct.toFixed(1) + '% · ' + think;
+  }
+
+  function renderCacheAttributionChart(agy) {
+    const ca = agy.cacheAttribution;
+    if (!ca || !ca.buckets || !ca.buckets.length) {
+      document.getElementById('chart-cache-attr').innerHTML = '<div class="kpi-sub">无 Antigravity 规划步数据</div>';
+      document.getElementById('note-cache-attr').textContent = '';
+      return;
+    }
+    const labels = {
+      after_model_switch: '跨模型切换',
+      same_model_gap_gt_5m: '同模型停顿 >5m',
+      same_model_gap_1_5m: '同模型停顿 1–5m',
+      same_model_fast_lt_1m: '同模型连续 <1m',
+      first_step: '会话首步冷启动',
+      after_checkpoint: 'Checkpoint 后重置'
+    };
+    const colors = {
+      after_model_switch: '#dc2626',
+      same_model_gap_gt_5m: '#ea580c',
+      same_model_gap_1_5m: '#d97706',
+      same_model_fast_lt_1m: '#0f766e',
+      first_step: '#64748b',
+      after_checkpoint: '#94a3b8'
+    };
+    const maxShare = Math.max(...ca.buckets.map((b) => b.uncachedSharePct || 0), 1);
+    const W = 540, H = 192;
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-label="Antigravity 缓存未命中归因">';
+    ca.buckets.forEach((b, i) => {
+      const y = 8 + i * 30;
+      const barW = Math.max((b.uncachedSharePct / maxShare) * 215, b.steps > 0 ? 3 : 0);
+      svg += '<text x="0" y="' + (y + 13) + '" font-size="11" fill="#111827">' + esc(labels[b.bucket] || b.bucket) + '</text>';
+      svg += '<rect x="132" y="' + y + '" width="' + barW.toFixed(1) + '" height="18" fill="' + (colors[b.bucket] || '#64748b') + '" rx="3"/>';
+      svg += '<text x="358" y="' + (y + 13) + '" font-size="11" fill="#374151">未命中 ' + b.uncachedSharePct.toFixed(1) + '% · 命中 ' + b.cacheHitPct.toFixed(1) + '%</text>';
+    });
+    svg += '</svg>';
+    document.getElementById('chart-cache-attr').innerHTML = svg;
+
+    const auto = ca.modelSwitchBreakdown.planExecAuto;
+    const man = ca.modelSwitchBreakdown.manualSelection;
+    const orch = ca.sessionProfiles.withOrchestrator;
+    const drops = ca.fastStepDropsLt50;
+    const topPred = drops.byPredecessor[0];
+    document.getElementById('note-cache-attr').textContent =
+      'Plan/Exec 自动切换 ' + auto.steps + ' 步吃掉 ' + auto.uncachedShareOfAllPct.toFixed(1) + '% 未命中输入（手动切模型仅 ' + man.steps + ' 步/' + man.uncachedShareOfAllPct.toFixed(1) + '%）；' +
+      '编排器仅占 ' + orch.sessions + ' 会话（未命中 ' + orch.uncachedSharePct.toFixed(1) + '%）；<1m 快步掉破50%共 ' + drops.total + ' 步' +
+      (topPred ? '（' + topPred.count + '/' + drops.total + ' 紧随 ' + topPred.type + '）' : '') + '。';
+  }
+
+  function renderErrorsChart(dsh, agy) {
+    const rwMax = Math.max(
+      dsh.tools.readVsWrite.readErrorRatePct,
+      dsh.tools.readVsWrite.writeErrorRatePct,
+      agy.tools.readVsWrite.readErrorRatePct,
+      agy.tools.readVsWrite.writeErrorRatePct,
+      1
+    );
+    const attrColors = {
+      guardrail_block: '#16a34a',
+      user_cancel: '#64748b',
+      protocol_friction: '#d97706',
+      service_error: '#dc2626',
+      other_error: '#9333ea'
+    };
+    const W = 540, H = 185;
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-label="读写失败率与归因对比">';
+    const bars = [
+      { label: 'DSH 读', val: dsh.tools.readVsWrite.readErrorRatePct, color: '#14b8a6' },
+      { label: 'DSH 写', val: dsh.tools.readVsWrite.writeErrorRatePct, color: '#0f766e' },
+      { label: 'AGY 读', val: agy.tools.readVsWrite.readErrorRatePct, color: '#60a5fa' },
+      { label: 'AGY 写', val: agy.tools.readVsWrite.writeErrorRatePct, color: '#2563eb' }
+    ];
+    bars.forEach((b, i) => {
+      const y = 8 + i * 24;
+      const w = (b.val / rwMax) * 320;
+      svg += '<text x="0" y="' + (y + 13) + '" font-size="11" fill="#111827">' + b.label + '</text>';
+      svg += '<rect x="65" y="' + y + '" width="' + Math.max(w, 2).toFixed(1) + '" height="16" fill="' + b.color + '" rx="3"/>';
+      svg += '<text x="' + (72 + Math.max(w, 2)).toFixed(1) + '" y="' + (y + 13) + '" font-size="11" fill="#374151">' + b.val.toFixed(2) + '%</text>';
+    });
+    const attrs = [
+      { name: 'DSH 归因', arr: dsh.tools.failureAttribution, tot: dsh.overview.protocolErrors },
+      { name: 'AGY 归因', arr: agy.tools.failureAttribution, tot: agy.overview.protocolErrors }
+    ];
+    attrs.forEach((a, idx) => {
+      const y = 118 + idx * 32;
+      let x = 65;
+      svg += '<text x="0" y="' + (y + 14) + '" font-size="11" font-weight="600" fill="#111827">' + a.name + '</text>';
+      const tot = Math.max(a.tot, 1);
+      for (const seg of a.arr) {
+        if (!seg.count) continue;
+        const w = (seg.count / tot) * 380;
+        svg += '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + w.toFixed(1) + '" height="18" fill="' + (attrColors[seg.category] || '#999') + '"/>';
+        x += w;
+      }
+      svg += '<text x="455" y="' + (y + 14) + '" font-size="11" fill="#374151">' + a.tot + ' 次</text>';
+    });
+    svg += '</svg>';
+    document.getElementById('chart-errors').innerHTML = svg;
+    document.getElementById('note-errors').textContent =
+      '协议错误外另计 Shell 非零退出码：DSH ' + dsh.tools.shell.nonZeroExitCount + '/' + dsh.tools.shell.calls + '（' + dsh.tools.shell.nonZeroExitRatePct.toFixed(1) + '%），AGY ' + agy.tools.shell.nonZeroExitCount + '/' + agy.tools.shell.calls + '（' + agy.tools.shell.nonZeroExitRatePct.toFixed(1) + '%）';
+  }
+
+  function renderSkillsChart(dsh, agy) {
+    const dk = dsh.skills.byKind || { domain_task: { explicitEffective: 0, proactiveLoads: 0, proactiveRatePct: 0 }, discipline: { explicitEffective: 0, proactiveLoads: 0, proactiveRatePct: 0 } };
+    const ak = agy.skills.byKind || { domain_task: { explicitEffective: 0, proactiveLoads: 0, proactiveRatePct: 0 }, discipline: { explicitEffective: 0, proactiveLoads: 0, proactiveRatePct: 0 } };
+    const rows = [
+      { label: 'DSH · 具象/任务型', st: dk.domain_task },
+      { label: 'DSH · 反本能纪律', st: dk.discipline },
+      { label: 'AGY · 具象/内置型', st: ak.domain_task },
+      { label: 'AGY · 反本能纪律', st: ak.discipline }
+    ];
+    const maxV = Math.max(...rows.flatMap((r) => [r.st.explicitEffective || 0, r.st.proactiveLoads || 0]), 1);
+    const W = 540, H = 172;
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-label="Skill 两极分化对比">';
+    rows.forEach((r, idx) => {
+      const y = 10 + idx * 40;
+      const wExp = ((r.st.explicitEffective || 0) / maxV) * 205;
+      const wPro = ((r.st.proactiveLoads || 0) / maxV) * 205;
+      svg += '<text x="0" y="' + (y + 18) + '" font-size="11" font-weight="600" fill="#111827">' + esc(r.label) + '</text>';
+      svg += '<rect x="130" y="' + (y + 2) + '" width="' + Math.max(wExp, r.st.explicitEffective ? 3 : 0).toFixed(1) + '" height="11" fill="#2563eb" rx="2"/>';
+      svg += '<rect x="130" y="' + (y + 16) + '" width="' + Math.max(wPro, r.st.proactiveLoads ? 3 : 0).toFixed(1) + '" height="11" fill="#0f766e" rx="2"/>';
+      svg += '<text x="348" y="' + (y + 18) + '" font-size="11" fill="#374151">显式 ' + r.st.explicitEffective + ' · 自主 ' + r.st.proactiveLoads + '（主动 ' + r.st.proactiveRatePct.toFixed(0) + '%）</text>';
+    });
+    svg += '</svg>';
+    document.getElementById('chart-skills').innerHTML = svg;
+    document.getElementById('note-skills').textContent =
+      '已剔除源码/归档误读 SKILL.md：DSH ' + dsh.skills.nonInstalledSkillReadsExcluded + ' 次 · AGY ' + agy.skills.nonInstalledSkillReadsExcluded + ' 次（仅计真实 skill 与已安装目录）';
+  }
+
+  function renderScaleAndStability(dsh, agy) {
+    const keys = [
+      { k: 'lt50', label: '<50' },
+      { k: 'b50_199', label: '50-199' },
+      { k: 'b200_499', label: '200-499' },
+      { k: 'ge500', label: '500+' }
+    ];
+    const maxB = Math.max(
+      ...keys.map((x) => dsh.scale.sizeBuckets[x.k] || 0),
+      ...keys.map((x) => agy.scale.sizeBuckets[x.k] || 0),
+      1
+    );
+    const W = 520, H = 150;
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-label="会话规模分布">';
+    keys.forEach((item, idx) => {
+      const gx = 30 + idx * 120;
+      const vd = dsh.scale.sizeBuckets[item.k] || 0;
+      const va = agy.scale.sizeBuckets[item.k] || 0;
+      const hd = (vd / maxB) * 95;
+      const ha = (va / maxB) * 95;
+      svg += '<rect x="' + gx + '" y="' + (115 - hd).toFixed(1) + '" width="34" height="' + hd.toFixed(1) + '" fill="#0f766e" rx="3"/>';
+      svg += '<text x="' + (gx + 17) + '" y="' + (110 - hd).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#0f766e">' + vd + '</text>';
+      svg += '<rect x="' + (gx + 40) + '" y="' + (115 - ha).toFixed(1) + '" width="34" height="' + ha.toFixed(1) + '" fill="#2563eb" rx="3"/>';
+      svg += '<text x="' + (gx + 57) + '" y="' + (110 - ha).toFixed(1) + '" font-size="11" text-anchor="middle" fill="#2563eb">' + va + '</text>';
+      svg += '<text x="' + (gx + 37) + '" y="136" font-size="11" text-anchor="middle" fill="#5b6472">' + item.label + ' 事件</text>';
+    });
+    svg += '</svg>';
+    document.getElementById('chart-scale').innerHTML = svg;
+    document.getElementById('note-scale').textContent =
+      '事件 P50/P90/Max：DSH ' + dsh.scale.events.p50 + '/' + dsh.scale.events.p90 + '/' + dsh.scale.events.max +
+      ' · AGY ' + agy.scale.events.p50 + '/' + agy.scale.events.p90 + '/' + agy.scale.events.max;
+
+    const ds = dsh.stability || { serverRestartCount: 0, sessionsWithServerRestart: 0, systemErrorsTotal: 0, sessionsWithSystemError: 0, systemErrorsByType: [] };
+    const as = agy.stability || { serverRestartCount: 0, sessionsWithServerRestart: 0, systemErrorsTotal: 0, sessionsWithSystemError: 0, systemErrorsByType: [] };
+    const formatSys = (arr) => arr.length ? arr.map((x) => esc(x.type) + '=' + x.count).join(' · ') : '0';
+    document.getElementById('table-stability').innerHTML =
+      '<table><thead><tr><th>稳定性观测（H6）</th><th class="num">DSH</th><th class="num">Antigravity</th></tr></thead><tbody>' +
+      '<tr><td>系统 / 网络重试异常</td><td class="num">' + fmtInt(ds.systemErrorsTotal) + ' 次（' + ds.sessionsWithSystemError + ' 会话）</td><td class="num">' + fmtInt(as.systemErrorsTotal) + ' 次（' + as.sessionsWithSystemError + ' 会话）</td></tr>' +
+      '<tr><td>服务端重启中断通知</td><td class="num">' + fmtInt(ds.serverRestartCount) + '</td><td class="num">' + fmtInt(as.serverRestartCount) + ' 次（' + as.sessionsWithServerRestart + ' 会话）</td></tr>' +
+      '<tr><td>上下文压缩事件数</td><td class="num">' + fmtInt(dsh.overview.compactions) + '</td><td class="num">' + fmtInt(agy.overview.compactions) + '</td></tr>' +
+      '<tr><td>异常细分构成</td><td class="num"><code>' + formatSys(ds.systemErrorsByType) + '</code></td><td class="num"><code>' + formatSys(as.systemErrorsByType) + '</code></td></tr>' +
+      '</tbody></table>';
+  }
+
+  function renderTables(dsh, agy) {
+    const dshCats = Object.fromEntries(dsh.tools.byCategory.map((x) => [x.category, x]));
+    const agyCats = Object.fromEntries(agy.tools.byCategory.map((x) => [x.category, x]));
+    const cats = [...new Set([...Object.keys(dshCats), ...Object.keys(agyCats)])];
+
+    document.getElementById('table-tools').innerHTML =
+      '<table><thead><tr><th>工具类别</th><th class="num">DSH 调用(错率)</th><th class="num">AGY 调用(错率)</th></tr></thead><tbody>' +
+      cats.map((c) => {
+        const dc = dshCats[c] || { calls: 0, errorRatePct: 0 };
+        const ac = agyCats[c] || { calls: 0, errorRatePct: 0 };
+        return '<tr><td><code>' + esc(c) + '</code></td>' +
+          '<td class="num">' + fmtInt(dc.calls) + ' (' + dc.errorRatePct.toFixed(1) + '%)</td>' +
+          '<td class="num">' + fmtInt(ac.calls) + ' (' + ac.errorRatePct.toFixed(1) + '%)</td></tr>';
+      }).join('') +
+      '</tbody></table>';
+
+    const mRows = [
+      ...dsh.models.stepsByModel.map((m) => ({ plat: 'DSH', cls: 'pill-dsh', ...m })),
+      ...agy.models.stepsByModel.map((m) => ({ plat: 'AGY', cls: 'pill-agy', ...m }))
+    ];
+    document.getElementById('table-models').innerHTML =
+      '<table><thead><tr><th>平台</th><th>模型公开归类</th><th class="num">步数</th><th class="num">占比</th></tr></thead><tbody>' +
+      mRows.map((r) =>
+        '<tr><td><span class="pill ' + r.cls + '">' + r.plat + '</span></td>' +
+        '<td><code>' + esc(r.model) + '</code></td>' +
+        '<td class="num">' + fmtInt(r.steps) + '</td>' +
+        '<td class="num">' + r.pct.toFixed(1) + '%</td></tr>'
+      ).join('') +
+      '</tbody></table>';
+  }
+
+  function renderAll() {
+    const dsh = report.platforms.dsh[currentView];
+    const agy = report.platforms.antigravity[currentView];
+    document.getElementById('view-label').textContent = '当前视角：' + (currentView === 'all' ? '全部会话（含 seeded / subagent）' : '仅主会话（主口径）');
+    renderKpis(dsh, agy);
+    renderTokensChart(dsh, agy);
+    renderCacheAttributionChart(agy);
+    renderErrorsChart(dsh, agy);
+    renderSkillsChart(dsh, agy);
+    renderScaleAndStability(dsh, agy);
+    renderTables(dsh, agy);
+  }
+
+  document.getElementById('boundaries-list').innerHTML = report.boundaries.map((b) => '<li>' + esc(b) + '</li>').join('');
+  document.getElementById('btn-all').addEventListener('click', () => {
+    currentView = 'all';
+    document.getElementById('btn-all').classList.add('active');
+    document.getElementById('btn-main').classList.remove('active');
+    renderAll();
+  });
+  document.getElementById('btn-main').addEventListener('click', () => {
+    currentView = 'mainOnly';
+    document.getElementById('btn-main').classList.add('active');
+    document.getElementById('btn-all').classList.remove('active');
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

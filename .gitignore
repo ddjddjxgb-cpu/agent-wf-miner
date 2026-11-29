@@ -1,0 +1,11 @@
+# Local unredacted outputs (never commit)
+out/local/
+*.local.*
+
+# Scratch & temp
+tmp/
+.DS_Store
+Thumbs.db
+
+# Node (kept dependency-free)
+node_modules/

@@ -1,0 +1,19 @@
+{
+  "name": "agent-wf-miner",
+  "version": "0.2.0",
+  "description": "Zero-dependency dual-platform AI coding agent workflow log miner (Antigravity & DSH) with strict public sanitization.",
+  "type": "module",
+  "private": false,
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "bin": {
+    "agent-wf-miner": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "mine:public": "node src/cli.mjs --public",
+    "mine:local": "node src/cli.mjs --local"
+  },
+  "license": "MIT"
+}
